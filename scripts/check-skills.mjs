@@ -176,13 +176,13 @@ function walk(dir) {
 // Once the plugin is live, the directory refuses any update to a plugin that holds web
 // addresses or code blocks anywhere, even in files the update leaves unchanged. The one
 // exception is the author's address in the manifest, which must match the live version.
-// The manifest is checked by value, so its formatting doesn't matter.
-const webAddress = /https?:\/\/|www\./;
+// Only the first "url" field holding exactly that address is exempt, however it is formatted.
+const webAddress = /https?:(\/|\\\/){2}|www\./;
 const manifestFile = join(pluginDir, ".claude-plugin/plugin.json");
-const { url: _authorUrl, ...authorRest } = plugin.author ?? {};
-for (const line of JSON.stringify({ ...plugin, author: authorRest }, null, 2).split("\n"))
-  if (webAddress.test(line))
-    fail("plugins/wright/.claude-plugin/plugin.json", `contains a web address: ${line.trim().slice(0, 80)}`);
+const withoutAuthorUrl = (text) =>
+  text.replace(/"url"\s*:\s*"([^"]*)"/, (field, url) =>
+    url === LIVE_IDENTITY.author.url ? '"url": ""' : field,
+  );
 const textFile = /\.(md|markdown|txt|json|ya?ml)$/i;
 const imageFile = /\.(png|jpe?g|gif|webp|ico)$/i;
 const markdownFile = /\.(md|markdown)$/i;
@@ -199,13 +199,14 @@ for (const file of walk(pluginDir).filter((f) => textFile.test(f))) {
   let previousBlank = true;
   let inList = false;
   let inComment = false; // inside an HTML comment, where indentation means nothing
-  readFileSync(file, "utf8")
+  const raw = readFileSync(file, "utf8");
+  (file === manifestFile ? withoutAuthorUrl(raw) : raw)
     .split("\n")
     .forEach((line, i) => {
       const where = `${file.slice(root.length)}:${i + 1}`;
       for (const [pattern, why] of forbidden)
         if (pattern.test(line)) fail(where, `${why}: ${line.trim().slice(0, 80)}`);
-      if (file !== manifestFile && webAddress.test(line)) fail(where, `contains a web address: ${line.trim().slice(0, 80)}`);
+      if (webAddress.test(line)) fail(where, `contains a web address: ${line.trim().slice(0, 80)}`);
       if (fence.test(line)) fail(where, "contains a code block");
       const blank = line.trim() === "";
       const commentBefore = inComment;
