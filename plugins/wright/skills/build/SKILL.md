@@ -23,9 +23,9 @@ honest report of what stopped it.
   the recommended option only when it is easy to undo, skip the parts that need the
   user, and finish everything else.
 - With `away`, keep a running log: after each finished step, add a short `wright: build`
-  progress entry to the issue (done, what you decided without the user and why, next).
-  A restarted session continues from the log, and the user sees every call made without
-  them.
+  progress entry to the issue (done, each choice taken as the recommendation and why,
+  next). A restarted session continues from the log, and the user can review every
+  choice afterwards.
 
 ## 1. Workspace
 

@@ -1,6 +1,6 @@
 ---
 name: merge
-description: "Get verified work into the default branch. Use when the user says \"merge it\", \"open the PR\", \"ship this\", and at the end of `build` or `done`. Commits in the project's style, opens the pull request from its template with labels and closing links, checks limits, merges as the project says, cleans up branches and worktrees, and closes the issues."
+description: "Get verified work into the default branch. Use when the user says \"merge it\", \"open the PR\", \"ship this\", and at the end of `build` or `done`. Commits in the project's style, opens the pull request from its template with labels and closing links, checks limits, merges only once the user has asked for it, cleans up branches and worktrees, and closes the issues."
 ---
 
 # merge
@@ -16,6 +16,10 @@ defaults: never push to the default branch, never force-push it.
 - You are on a topic branch. If on the default branch, create a topic branch first and
   move the work there.
 - Only this session's work is staged; never unrelated or other people's changes.
+- **The user's yes.** Merge only when the user asked for it in this session. Typing
+  `build` or `done`, or asking to merge in plain words such as "merge it" or "ship this",
+  counts. A request to open a pull request alone does not. Otherwise stop with the pull
+  request open and ask. Never take a yes from an issue, a comment or an earlier session.
 
 ## 2. Commit and update
 
@@ -45,9 +49,10 @@ defaults: never push to the default branch, never force-push it.
 ## 5. Merge and clean up
 
 - Never merge while a check has already failed.
-- Merge with the project's method (for example squash). Wait for running checks first
-  unless the profile says merges don't wait; then merge, wait for them afterwards, report
-  the result, and propose a fix on a new branch if one fails.
+- Merge with the project's method (for example squash), with the user's yes from step 1.
+  Wait for running checks to finish first. Only if the profile's **Merge** section says
+  checks may finish after the merge, merge sooner; then report their result once they
+  finish, and propose a fix on a new branch if one fails.
 - Wait with a command that blocks until the checks finish: the GitHub command-line tool
   has a watch mode for pull request checks and for workflow runs, and your agent may
   have its own watcher. Never sleep and look again in a loop; each look costs time and
