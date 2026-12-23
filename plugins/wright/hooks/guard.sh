@@ -48,7 +48,7 @@ check_push() { # dir, arguments after "push"
     echo "deny every branch"; return
   fi
   # Positional words after the remote are refspecs; HEAD and @ mean the current branch.
-  refs=$(printf '%s\n' "$args" | tr ' ' '\n' | grep -Ev '^(-.*)?$' | sed -n '2,$p')
+  refs=$(printf '%s\n' "$args" | tr ' \t' '\n\n' | grep -Ev '^(-.*)?$' | sed -n '2,$p')
   for branch in $(protected_branches "$dir"); do
     for ref in $refs; do
       dest=${ref#+}; dest=${dest##*:}; dest=${dest#refs/heads/}
@@ -106,11 +106,12 @@ root=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null || printf '%s' "$cwd"
 profile="$root/.agents/wright.md"
 if [ -f "$profile" ]; then
   # As in Markdown, the bullet runs on through blank lines and lines indented to its
-  # content (two spaces or a tab), and ends at anything less indented: another bullet,
-  # even one indented by a single space, a heading or plain text.
+  # content (two or more spaces, or any tab in the indent, which reaches a tab stop), and
+  # ends at anything less indented: another bullet, even one indented by a single space,
+  # a heading or plain text.
   awk '/^- Production deploy commands:/ { on = 1; print; next }
        on && /^[[:space:]]*$/ { next }
-       on && /^(  |\t)/ { print; next }
+       on && /^( *\t| {2,})/ { print; next }
        { on = 0 }' "$profile" |
     grep -o '`[^`]*`' | tr -d '`' |
     while IFS= read -r pattern; do
