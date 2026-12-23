@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.1] - 2026-12-23
+
+### Added
+
+- A privacy policy (`PRIVACY.md`), linked from the plugin manifest and README.
+
 ## [0.4.0] - 2026-12-23
 
 ### Changed
@@ -71,6 +77,7 @@ All notable changes to this project are documented here. The format follows
 - Eight commands (`start`, `ask`, `plan`, `design`, `build`, `audit`, `release`,
   `done`) and twenty agent skills, driven by a per-project profile in `.agents/flow.md`.
 
+[0.4.1]: https://github.com/roberthevesi/skills/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/roberthevesi/skills/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/roberthevesi/skills/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/roberthevesi/skills/compare/v0.2.1...v0.3.0

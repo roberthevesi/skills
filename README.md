@@ -144,6 +144,10 @@ deploy to production without your yes in the chat, never type passwords or payme
 details, and never turn on anything that costs money. A profile can add restrictions,
 but not remove these.
 
+## Privacy
+
+wright collects nothing and sends nothing anywhere itself. See [PRIVACY.md](PRIVACY.md).
+
 ## Contributing
 
 Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).

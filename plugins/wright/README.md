@@ -31,3 +31,5 @@ branch directly, never deploys to production without your yes in the chat, never
 passwords or payment details, and never turns on anything that costs money.
 
 Full documentation: <https://github.com/roberthevesi/skills>
+
+[Privacy](https://github.com/roberthevesi/skills/blob/main/PRIVACY.md)

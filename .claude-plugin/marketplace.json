@@ -9,7 +9,7 @@
     {
       "name": "wright",
       "source": "./plugins/wright",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "description": "Take software work from idea to production one focused session at a time.",
       "category": "development"
     }
