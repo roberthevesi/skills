@@ -1,6 +1,6 @@
 {
   "name": "flow",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Take software work from idea to production one focused session at a time: eight commands you type, twenty skills the agent starts itself, driven by a per-project profile (.agents/flow.md).",
   "author": {
     "name": "Robert Hevesi",

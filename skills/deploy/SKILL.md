@@ -1,13 +1,13 @@
 ---
-name: release
+name: deploy
 description: Put finished work on an environment (development, staging, production), check its health, and tell the people reviewing it. Production always waits for your yes.
 disable-model-invocation: true
 argument-hint: "<environment, e.g. dev | staging | prod>"
 ---
 
-# release
+# deploy
 
-A release session: what goes out, out it goes, is it healthy, who needs to know.
+A deploy session: what goes out, out it goes, is it healthy, who needs to know.
 
 ## How flow works
 

@@ -40,6 +40,6 @@ project's rules: the profile, and the `AGENTS.md` or `CLAUDE.md` it points to.
 
 - Print, log or commit secrets. New configuration goes into the project's example or
   documentation with placeholders.
-- Change accounts, deploy, or merge. Those belong to `accounts`, `release` and `merge`.
+- Change outside services, deploy, or merge. Those belong to `services`, `deploy` and `merge`.
 
 When done, say what changed, which tests prove it, and what still needs checking.

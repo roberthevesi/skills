@@ -41,7 +41,7 @@ flow-profile: 1
 
 ## People
 
-<!-- Read by plan, design, release, report, start. Without it: the user decides everything. -->
+<!-- Read by plan, design, deploy, report, start. Without it: the user decides everything. -->
 
 - <name or role>: <what they approve or decide; owner label if any>
 - Reviewers per environment: <e.g. STAGING: the client>
@@ -117,7 +117,7 @@ flow-profile: 1
 
 ## Environments
 
-<!-- Read by release, health, start. Without it: no release step. -->
+<!-- Read by deploy, health, start. Without it: no deploy step. -->
 
 | Environment | Address | Deploys by | Gate | Checks after deploy |
 |---|---|---|---|---|
@@ -142,7 +142,7 @@ flow-profile: 1
 
 ## Services
 
-<!-- Read by accounts, health. Without it: no outside account changes. -->
+<!-- Read by services, health. Without it: no outside service changes. -->
 
 - Providers: <provider: what it does here, which account and project per environment>
 - Naming: <e.g. suffix " (DEV)", " (STAGING)", " (PROD)" on per-environment resources; create all of them>

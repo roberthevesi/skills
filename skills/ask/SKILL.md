@@ -20,12 +20,12 @@ summaries below are for orientation only.
 | See and choose how something visible should look | `design` |
 | Get a clear task built, checked and merged | `build` |
 | Find problems in an area, or review a pull request | `audit` |
-| Put finished work on an environment | `release` |
+| Put finished work on an environment | `deploy` |
 | Stop for now, or finish the session | `done` |
 
 Agent skills (the user never types these; commands and plain words start them):
-`setup`, `scope`, `research`, `decide`, `implement`, `diagnose`, `delegate`, `verify`,
-`review`, `sweep`, `screenshots`, `document`, `merge`, `health`, `limits`, `accounts`,
+`setup`, `scope`, `research`, `decide`, `implement`, `debug`, `delegate`, `verify`,
+`review`, `sweep`, `screenshots`, `document`, `merge`, `health`, `limits`, `services`,
 `report`, `checkpoint`, `learn`, `explain`.
 
 ## Answering

@@ -43,7 +43,7 @@ One line per environment: healthy, or what is wrong. Then, for each finding:
 
 - **What it means,** in plain words;
 - **Act:** now (users are affected), later (file an issue through `scope`), or never
-  (noise: say how to silence it, through `accounts`).
+  (noise: say how to silence it, through `services`).
 
-When the cause isn't clear, recommend the `diagnose` skill with the failing request or
+When the cause isn't clear, recommend the `debug` skill with the failing request or
 log line as its starting point.

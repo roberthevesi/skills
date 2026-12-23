@@ -46,7 +46,7 @@ For each issue, read the issue, its comments, its plan, its decisions and its de
 
 - **Several issues, or a plan with parts that can run side by side:** run the `delegate`
   skill. It groups the work by the files it touches and runs the groups in parallel.
-- **A bug:** run the `diagnose` skill first, so the fix targets the cause.
+- **A bug:** run the `debug` skill first, so the fix targets the cause.
 - **Otherwise:** run the `implement` skill.
 
 ## 4. Check
@@ -74,5 +74,5 @@ Post a `flow: build` comment on each issue, then reply with:
 3. **Screenshots:** sent, and which ones you reviewed.
 4. **Needs you:** a click-by-click list of steps only the user can take.
 5. **New issues:** follow-ups found and filed.
-6. **Next:** the exact command, for example `/flow:release staging` when a batch is
+6. **Next:** the exact command, for example `/flow:deploy staging` when a batch is
    ready, or the next ready issue.

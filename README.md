@@ -18,7 +18,7 @@ command reaches that step or your words match them.
 | `design` | See 2–3 real options before building, and pick one | The choice recorded on the issue |
 | `build` | Build, check, document and merge one or more issues | Merged work, issues closed |
 | `audit` | Find problems in one area without fixing them | One issue per finding |
-| `release` | Deploy to an environment, check its health, tell the people reviewing it | What is live where |
+| `deploy` | Deploy to an environment, check its health, tell the people reviewing it | What is live where |
 | `done` | Finish or pause the session, then learn from it | The command for the next session |
 
 Each command is meant for its own session. Every session writes its result on the
@@ -38,7 +38,7 @@ in Codex.
 | `research` | Checks outside facts against primary sources |
 | `decide` | Turns open choices into multiple-choice questions and records the answers |
 | `implement` | Writes the code, tests first where it can |
-| `diagnose` | Finds the cause of a bug and fixes it with a test |
+| `debug` | Finds the cause of a bug and fixes it with a test |
 | `delegate` | Splits big work across helpers that run side by side |
 | `verify` | Runs the project's checks and proves the change works |
 | `review` | Reads a diff critically against the issue and the project's rules |
@@ -48,7 +48,7 @@ in Codex.
 | `merge` | Commits, opens the pull request, merges and cleans up |
 | `health` | Checks an environment's pages, errors and alerts |
 | `limits` | Compares usage with quotas and refuses anything that would cost money |
-| `accounts` | Changes an outside service safely and reads the change back |
+| `services` | Changes an outside service safely and reads the change back |
 | `report` | Writes a progress update for someone non-technical |
 | `checkpoint` | Saves and restores work in progress between sessions |
 | `learn` | Turns the session's corrections into checks, rules or memory |

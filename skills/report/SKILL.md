@@ -1,6 +1,6 @@
 ---
 name: report
-description: Write a progress update for someone non-technical (a client, a manager, a reviewer) covering a period, with screenshots of visible changes and the questions waiting on them. Use after a release to a review environment, and when the user says "write an update for…", "what changed since…", "prepare for my meeting with…".
+description: Write a progress update for someone non-technical (a client, a manager, a reviewer) covering a period, with screenshots of visible changes and the questions waiting on them. Use after a deploy to a review environment, and when the user says "write an update for…", "what changed since…", "prepare for my meeting with…".
 ---
 
 # report
@@ -13,7 +13,7 @@ requests.
 - The reader: from the user's words or the profile's **People** section (their role,
   language, what they care about).
 - The period: "since" a date or the last report. If unclear, use the time since the
-  last release to the environment they review.
+  last deploy to the environment they review.
 
 ## 2. Gather
 

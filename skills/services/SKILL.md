@@ -1,11 +1,11 @@
 ---
-name: accounts
+name: services
 description: Change an outside service safely (an alert, a DNS record, a token, a webhook, a team member, a project setting). Snapshot first, show the exact change, apply the smallest change, read it back, and update the secrets inventory and runbook. Use when the user says "rotate the token", "add an alert in…", "set up X in Cloudflare/Sanity/Google/GitHub", or when a task needs a provider setting changed.
 ---
 
-# accounts
+# services
 
-Outside accounts are shared and often production. Changes there are not reviewed in a
+Outside services are shared and often production. Changes there are not reviewed in a
 pull request, so this skill is the review.
 
 ## 1. Know the service
@@ -41,7 +41,7 @@ compare it with the proposal. A change isn't done until the read-back matches.
 
 - Update the secrets inventory (names, owners, expiry dates; never values) and the
   runbook the profile names.
-- Post a `flow: accounts` comment on the issue: before, after, how it was verified.
+- Post a `flow: services` comment on the issue: before, after, how it was verified.
 
 ## Never
 

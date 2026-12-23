@@ -6,7 +6,7 @@ import { join } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
 const skillsDir = join(root, "skills");
-const COMMANDS = ["start", "ask", "plan", "design", "build", "audit", "release", "done"];
+const COMMANDS = ["start", "ask", "plan", "design", "build", "audit", "deploy", "done"];
 const MAX_LINES = 200;
 const errors = [];
 const fail = (where, message) => errors.push(`${where}: ${message}`);

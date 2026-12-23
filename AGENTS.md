@@ -14,7 +14,7 @@ any coding agent. Read this before adding or changing a skill.
 
 ## Two kinds of skill
 
-- **Commands** (`start`, `ask`, `plan`, `design`, `build`, `audit`, `release`, `done`):
+- **Commands** (`start`, `ask`, `plan`, `design`, `build`, `audit`, `deploy`, `done`):
   the user types them. Each frontmatter has `disable-model-invocation: true`, and each
   folder has `agents/openai.yaml` with `policy.allow_implicit_invocation: false`, so no
   agent starts them on its own. Their `description` is one line written for the user.
