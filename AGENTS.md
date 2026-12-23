@@ -62,7 +62,9 @@ to type instead.
    credentials file, a `$VARIABLE` or a command-line option, or describe starting another
    AI agent by name. No file there may hold a web address or a code block either, not
    even the plugin's README or manifest: once the plugin is live, the directory refuses
-   any update to a plugin that contains them. Links belong in the repository's own
+   any update to a plugin that contains them. The one exception is `author.url` in
+   `plugin.json`: `name`, `displayName` and `author` must stay exactly as in the live
+   version, or the directory refuses the update. Links belong in the repository's own
    README. The directory matches words, not meaning. Describe these things in plain
    words instead ("the project's written conventions", "version control"). The check
    script enforces this.

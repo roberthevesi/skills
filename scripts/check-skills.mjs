@@ -3,6 +3,7 @@
 // own rules (AGENTS.md). Run: node scripts/check-skills.mjs
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 
 const root = new URL("..", import.meta.url).pathname;
 const pluginDir = join(root, "plugins/wright");
@@ -137,6 +138,17 @@ for (const key of ["hooks", "mcpServers", "lspServers"]) {
 for (const file of [".mcp.json", ".lsp.json"])
   if (existsSync(join(pluginDir, file))) fail(`plugins/wright/${file}`, "the directory refuses plugin servers");
 
+// The Claude directory refuses an update whose name, displayName or author differs from the
+// live version's. Change these only together with a listing change the directory accepts.
+const LIVE_IDENTITY = {
+  name: "wright",
+  displayName: undefined,
+  author: { name: "Robert Hevesi", url: "https://github.com/roberthevesi" },
+};
+for (const [key, live] of Object.entries(LIVE_IDENTITY))
+  if (!isDeepStrictEqual(plugin[key], live))
+    fail("plugins/wright/.claude-plugin/plugin.json", `"${key}" must match the live listing: ${JSON.stringify(live) ?? "not set"}`);
+
 // The changelog has an entry for the current version.
 const changelog = readFileSync(join(root, "CHANGELOG.md"), "utf8");
 if (!changelog.includes(`## [${plugin.version}]`))
@@ -162,7 +174,10 @@ function walk(dir) {
   });
 }
 // Once the plugin is live, the directory refuses any update to a plugin that holds web
-// addresses or code blocks anywhere, even in files the update leaves unchanged.
+// addresses or code blocks anywhere, even in files the update leaves unchanged. The one
+// exception is the author's address in the manifest, which must match the live version.
+const authorUrlLine = `"url": "${LIVE_IDENTITY.author.url}"`;
+const manifestFile = join(pluginDir, ".claude-plugin/plugin.json");
 const textFile = /\.(md|markdown|txt|json|ya?ml)$/i;
 const imageFile = /\.(png|jpe?g|gif|webp|ico)$/i;
 const markdownFile = /\.(md|markdown)$/i;
@@ -185,7 +200,8 @@ for (const file of walk(pluginDir).filter((f) => textFile.test(f))) {
       const where = `${file.slice(root.length)}:${i + 1}`;
       for (const [pattern, why] of forbidden)
         if (pattern.test(line)) fail(where, `${why}: ${line.trim().slice(0, 80)}`);
-      if (/https?:\/\/|www\./.test(line)) fail(where, `contains a web address: ${line.trim().slice(0, 80)}`);
+      const isAuthorUrl = file === manifestFile && line.trim() === authorUrlLine;
+      if (!isAuthorUrl && /https?:\/\/|www\./.test(line)) fail(where, `contains a web address: ${line.trim().slice(0, 80)}`);
       if (fence.test(line)) fail(where, "contains a code block");
       const blank = line.trim() === "";
       const commentBefore = inComment;
