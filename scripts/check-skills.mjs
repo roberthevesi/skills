@@ -176,8 +176,13 @@ function walk(dir) {
 // Once the plugin is live, the directory refuses any update to a plugin that holds web
 // addresses or code blocks anywhere, even in files the update leaves unchanged. The one
 // exception is the author's address in the manifest, which must match the live version.
-const authorUrlLine = `"url": "${LIVE_IDENTITY.author.url}"`;
+// The manifest is checked by value, so its formatting doesn't matter.
+const webAddress = /https?:\/\/|www\./;
 const manifestFile = join(pluginDir, ".claude-plugin/plugin.json");
+const { url: _authorUrl, ...authorRest } = plugin.author ?? {};
+for (const line of JSON.stringify({ ...plugin, author: authorRest }, null, 2).split("\n"))
+  if (webAddress.test(line))
+    fail("plugins/wright/.claude-plugin/plugin.json", `contains a web address: ${line.trim().slice(0, 80)}`);
 const textFile = /\.(md|markdown|txt|json|ya?ml)$/i;
 const imageFile = /\.(png|jpe?g|gif|webp|ico)$/i;
 const markdownFile = /\.(md|markdown)$/i;
@@ -200,8 +205,7 @@ for (const file of walk(pluginDir).filter((f) => textFile.test(f))) {
       const where = `${file.slice(root.length)}:${i + 1}`;
       for (const [pattern, why] of forbidden)
         if (pattern.test(line)) fail(where, `${why}: ${line.trim().slice(0, 80)}`);
-      const isAuthorUrl = file === manifestFile && line.trim() === authorUrlLine;
-      if (!isAuthorUrl && /https?:\/\/|www\./.test(line)) fail(where, `contains a web address: ${line.trim().slice(0, 80)}`);
+      if (file !== manifestFile && webAddress.test(line)) fail(where, `contains a web address: ${line.trim().slice(0, 80)}`);
       if (fence.test(line)) fail(where, "contains a code block");
       const blank = line.trim() === "";
       const commentBefore = inComment;
