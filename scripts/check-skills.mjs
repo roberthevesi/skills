@@ -125,10 +125,9 @@ for (const name of names) {
       fail(`plugins/wright/skills/${name}`, `posts a "wright: ${kind}" comment with no template in scope/assets/comments.md`);
 }
 
-// The safety hook exists, is executable, and is the only script in the plugin.
-const hook = join(pluginDir, "hooks/guard.sh");
-if (!existsSync(hook)) fail("plugins/wright/hooks", "guard.sh is missing");
-else if (!(statSync(hook).mode & 0o111)) fail("plugins/wright/hooks/guard.sh", "must be executable");
+// The Claude directory refuses hooks of every type, and every file other than Markdown,
+// text, JSON, YAML and images, from publishers that aren't a Verified organization.
+if (existsSync(join(pluginDir, "hooks"))) fail("plugins/wright/hooks", "the directory refuses plugin hooks");
 
 // The changelog has an entry for the current version.
 const changelog = readFileSync(join(root, "CHANGELOG.md"), "utf8");
@@ -157,16 +156,16 @@ function walk(dir) {
 // Once the plugin is live, the directory can also stop an update whose text adds web
 // addresses, unless they sit in the plugin's README or in plugin.json link fields.
 const linkAllowed = (file) => /\/plugins\/wright\/(README\.md|\.claude-plugin\/plugin\.json)$/.test(file);
+const allowedFile = /\.(md|markdown|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$/i;
+for (const file of walk(pluginDir).filter((f) => !allowedFile.test(f) && !f.endsWith(".DS_Store")))
+  fail(file.slice(root.length), "the directory refuses this file type (only Markdown, text, JSON, YAML and images)");
 for (const file of walk(pluginDir).filter((f) => /\.(md|json|ya?ml)$/.test(f))) {
   readFileSync(file, "utf8")
     .split("\n")
     .forEach((line, i) => {
       const where = `${file.slice(root.length)}:${i + 1}`;
-      for (const [pattern, why] of forbidden) {
-        // Hook commands must start from the plugin's root variable.
-        if (file.endsWith("/hooks/hooks.json") && why === "contains a $VARIABLE") continue;
+      for (const [pattern, why] of forbidden)
         if (pattern.test(line)) fail(where, `${why}: ${line.trim().slice(0, 80)}`);
-      }
       if (!linkAllowed(file) && /https?:\/\/|www\./.test(line))
         fail(where, `contains a web address: ${line.trim().slice(0, 80)}`);
     });

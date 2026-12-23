@@ -51,11 +51,6 @@ What the agent may do without asking, what it must ask about first, what needs a
 explicit yes, and where sessions stop and wait for you. The built-in safety defaults
 always apply; this section can only add to them.
 
-`Production deploy commands:` lists, in backticks, text that appears only in commands
-that deploy production. In Claude Code, wright's safety hook asks for your approval
-before running any command that contains one, on top of the common patterns it already
-knows (publishing a GitHub release, `--prod` deploys, production workflow runs).
-
 ## Checks
 
 The commands that check a change, cheapest first, with the conditions for the slower

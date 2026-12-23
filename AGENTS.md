@@ -10,13 +10,12 @@ any coding agent. Read this before adding or changing a skill.
   to a skill: `references/` for long material, `scripts/` for exact steps, `assets/` for
   templates.
 - Only files the plugin needs go in `plugins/wright/`. The Claude directory refuses
-  `AGENTS.md`, `CLAUDE.md` and similar files inside a plugin, and holds non-shell scripts
-  for manual review, so repository files (checks, CI, evals, contributor docs) stay at
-  the root.
-- The plugin's one script is the safety hook, `hooks/guard.sh`, run from
-  `hooks/hooks.json`. Keep it a plain POSIX shell script that only reads and decides,
-  start its path from the plugin root variable, and describe any change to what it does
-  in the plugin README, which the directory's security scan reads.
+  `AGENTS.md`, `CLAUDE.md` and similar files inside a plugin, so repository files
+  (checks, CI, evals, contributor docs) stay at the root.
+- The plugin is instructions only: no hooks, scripts, servers or binaries. The Claude
+  directory refuses hooks of every type and any file other than Markdown, text, JSON,
+  YAML and images from publishers that aren't a Verified organization. The check script
+  enforces this.
 - Issue comment formats live in `skills/scope/assets/comments.md`. A skill that posts a
   new kind of `wright:` comment adds its template there.
 - `.claude-plugin/marketplace.json` at the root lists the plugin. Codex and Copilot read

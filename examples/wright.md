@@ -46,7 +46,6 @@ wright-profile: 1
 - Ask first: changes in the CMS's production space, DNS changes.
 - Never without an explicit yes: promoting to production.
 - Stops: plan approval, design choice. Production always stops.
-- Production deploy commands: `git push origin v` (a `v*` tag deploys production).
 
 ## Checks
 
