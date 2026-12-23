@@ -55,7 +55,8 @@ without a choice, stop and ask what is missing instead of producing more options
 
 ## 5. Record and hand off
 
-Post a `wright: design` comment on the issue with:
+Post a `wright: design` comment on the issue (format: the `scope` skill's comment
+templates) with:
 
 - the chosen option and its screenshots;
 - the rules it follows and any it deliberately breaks;

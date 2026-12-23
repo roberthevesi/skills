@@ -40,14 +40,21 @@ Who approves plans, designs and releases, which labels mean "waiting on someone 
 who reviews each environment, and anyone who must never be contacted from a test
 environment.
 
-Used by `plan`, `design`, `deploy`, `report` and `start`. Without it, you decide
-everything.
+It also says how you like decisions asked (`Questions:`), which `decide` follows.
+
+Used by `plan`, `design`, `decide`, `deploy`, `report` and `start`. Without it, you decide
+everything, up to four questions at a time.
 
 ## Permissions
 
 What the agent may do without asking, what it must ask about first, what needs an
 explicit yes, and where sessions stop and wait for you. The built-in safety defaults
 always apply; this section can only add to them.
+
+`Production deploy commands:` lists, in backticks, text that appears only in commands
+that deploy production. In Claude Code, wright's safety hook asks for your approval
+before running any command that contains one, on top of the common patterns it already
+knows (publishing a GitHub release, `--prod` deploys, production workflow runs).
 
 ## Checks
 
@@ -94,7 +101,8 @@ squash merge.
 
 A table of environments with their address, how each deploys, its gate, and the checks
 to run after deploying. Also how to tell what each one runs, where errors and alerts
-live, how to roll back, and where releases are recorded.
+live, how to roll back, where releases are recorded, and which release is the launch
+(`deploy` never picks 1.0.0 on its own).
 
 Used by `deploy`, `health` and `start`. Without it, there is no deploy step.
 
@@ -113,6 +121,15 @@ naming rules, the secrets inventory and the runbook.
 
 Used by `services` and `health`. Without it, wright won't change settings in outside
 services.
+
+## Models
+
+Which models helpers use, by tier: fast for read-only searches, standard for writing
+code, strongest for reviewing. One line per agent you use; leave out the agents you
+don't. Model names change, so keep this to the agents you actually run.
+
+Used by `delegate`, when your agent lets it choose a helper's model. Without it, helpers
+use the session's model. An agent with no line picks its own closest models.
 
 ## Extensions
 

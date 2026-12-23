@@ -1,6 +1,6 @@
 ---
 name: verify
-description: "Prove a change works. Run the project's checks cheapest first, then check the change in the running app, then review the diff, sweep for siblings and capture screenshots of anything visible. Use after building, before every merge, and when the user asks \"does it work?\", \"is it ready?\" or \"run the checks\"."
+description: "Prove a change works. Use when the user asks \"does it work?\", \"is it ready?\" or \"run the checks\", after building, and before every merge. Runs the project's checks cheapest first, checks the change in the running app, then reviews the diff, sweeps for siblings and captures screenshots of anything visible."
 ---
 
 # verify
@@ -23,8 +23,8 @@ report it with the first useful lines of output.
 When the change affects what a person sees or does, follow the profile's **Verify in
 the app** section:
 
-- run the app and walk through the changed wright, including the failure paths (empty
-  input, errors, slow network where it matters);
+- run the app and walk through every changed user flow, including the failure paths
+  (empty input, errors, slow network where it matters);
 - use the keyboard alone through every changed control; focus must stay visible;
 - check desktop and mobile widths, and every language the project ships;
 - for generated output (feeds, sitemaps, metadata, emails), read the output itself.

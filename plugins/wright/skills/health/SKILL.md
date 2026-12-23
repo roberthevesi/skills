@@ -1,6 +1,6 @@
 ---
 name: health
-description: "Check whether an environment is healthy (key pages, errors, alerts, deploy state) and explain each finding with what to do now, later, or never. Use after a deploy, at the start of a session, when an alert or error email arrives, and when the user asks \"is prod OK?\", \"why is DEV failing?\", \"what does this alert mean?\"."
+description: "Check whether an environment is healthy. Use when the user asks \"is prod OK?\", \"why is DEV failing?\", \"what does this alert mean?\", after a deploy, at the start of a session, or when an alert or error email arrives. Checks key pages, errors, alerts and deploy state, and says for each finding whether to act now, later, or never."
 ---
 
 # health

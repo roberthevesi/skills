@@ -1,6 +1,6 @@
 ---
 name: implement
-description: "Write the code for an issue that has a plan (or is small and clear), test-first where there is a clean seam, following the project's conventions, in the session's own worktree. Use when building is the next step, or when a helper is given an implementation brief."
+description: "Write the code for an issue. Use when building is the next step for an issue that has a plan (or is small and clear), or when a helper is given an implementation brief. Test-first where there is a clean seam, follows the project's conventions, and works in the session's own worktree."
 ---
 
 # implement

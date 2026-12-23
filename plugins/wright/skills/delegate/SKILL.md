@@ -1,6 +1,6 @@
 ---
 name: delegate
-description: "Split big work (several issues, or a plan with independent parts) across helpers that run side by side without touching the same files, then review and merge their results in order. Use when `build` gets several issues, when a plan marks parts as parallel, or when the user says \"run these in parallel\" or \"split this up\"."
+description: "Run several pieces of work side by side. Use when the user says \"run these in parallel\" or \"split this up\", when `build` gets several issues, or when a plan marks parts as parallel. Groups the work by the files it touches so helpers never collide, then reviews and merges their results in order."
 ---
 
 # delegate
@@ -37,8 +37,13 @@ Each brief stands alone: the helper hasn't seen this conversation.
   print secrets.
 - What to report back: what changed, what was verified, what wasn't, anything surprising.
 
-Run each helper in its own worktree, in the background. Send follow-up instructions to the running helper rather
-than starting a new one.
+Run each helper in its own worktree, in the background. Send follow-up instructions to
+the running helper rather than starting a new one.
+
+If your agent lets you choose a helper's model, use the profile's **Models** section:
+the standard tier for helpers that write code, the strongest tier for reviewing, the fast
+tier for read-only searches. With no line there for your agent, pick its closest models
+for those tiers. Without the section, helpers use the session's model.
 
 ## 4. Watch
 

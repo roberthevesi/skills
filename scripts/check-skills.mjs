@@ -9,6 +9,7 @@ const pluginDir = join(root, "plugins/wright");
 const skillsDir = join(pluginDir, "skills");
 const COMMANDS = ["start", "ask", "plan", "design", "build", "audit", "deploy", "done"];
 const MAX_LINES = 200;
+const TRIGGER_WINDOW = 150;
 const errors = [];
 const fail = (where, message) => errors.push(`${where}: ${message}`);
 
@@ -67,6 +68,10 @@ for (const name of names) {
     fail(where, "a command needs agents/openai.yaml with policy.allow_implicit_invocation: false");
   if (!isCommand && (userOnly || explicitOnly))
     fail(where, "an agent skill must stay model-invoked (it is not in the command list)");
+  // Agents with many skills installed see only the start of each description, so the
+  // phrases that should start an agent skill must come first.
+  if (!isCommand && !(fields.description ?? "").slice(0, TRIGGER_WINDOW).includes("Use when"))
+    fail(where, `description must say "Use when…" within its first ${TRIGGER_WINDOW} characters`);
 
   // Size.
   const lines = text.split("\n").length;
@@ -111,6 +116,20 @@ for (const file of ["docs/profile.md", "examples/wright.md"]) {
     if (!profileSections.has(heading)) fail(file, `section "${heading}" is not in the template`);
 }
 
+// Every issue comment a skill posts has a template in the scope skill.
+const templates = readFileSync(join(skillsDir, "scope/assets/comments.md"), "utf8");
+for (const name of names) {
+  const text = readFileSync(join(skillsDir, name, "SKILL.md"), "utf8");
+  for (const [, kind] of text.matchAll(/`wright: ([a-z-]+)` (?:comment|progress)/g))
+    if (!new RegExp(`^## wright: ${kind}$`, "m").test(templates))
+      fail(`plugins/wright/skills/${name}`, `posts a "wright: ${kind}" comment with no template in scope/assets/comments.md`);
+}
+
+// The safety hook exists, is executable, and is the only script in the plugin.
+const hook = join(pluginDir, "hooks/guard.sh");
+if (!existsSync(hook)) fail("plugins/wright/hooks", "guard.sh is missing");
+else if (!(statSync(hook).mode & 0o111)) fail("plugins/wright/hooks/guard.sh", "must be executable");
+
 // The changelog has an entry for the current version.
 const changelog = readFileSync(join(root, "CHANGELOG.md"), "utf8");
 if (!changelog.includes(`## [${plugin.version}]`))
@@ -143,8 +162,11 @@ for (const file of walk(pluginDir).filter((f) => /\.(md|json|ya?ml)$/.test(f))) 
     .split("\n")
     .forEach((line, i) => {
       const where = `${file.slice(root.length)}:${i + 1}`;
-      for (const [pattern, why] of forbidden)
+      for (const [pattern, why] of forbidden) {
+        // Hook commands must start from the plugin's root variable.
+        if (file.endsWith("/hooks/hooks.json") && why === "contains a $VARIABLE") continue;
         if (pattern.test(line)) fail(where, `${why}: ${line.trim().slice(0, 80)}`);
+      }
       if (!linkAllowed(file) && /https?:\/\/|www\./.test(line))
         fail(where, `contains a web address: ${line.trim().slice(0, 80)}`);
     });

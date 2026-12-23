@@ -1,6 +1,6 @@
 ---
 name: explain
-description: "Explain a concept, a piece of the system, an error, an alert or a past decision in plain language, starting from what the user already knows, with one example from this project. Use when the user says \"explain\", \"ELI5\", \"what does this do?\", \"what is X?\", \"why did we…?\", \"help me understand\", or meets a term they haven't seen."
+description: "Explain something in plain language. Use when the user says \"explain\", \"ELI5\", \"what does this do?\", \"what is X?\", \"why did we…?\", \"help me understand\", or meets a term they haven't seen. Covers concepts, parts of the system, errors, alerts and past decisions, starting from what the user knows, with one example from this project."
 ---
 
 # explain

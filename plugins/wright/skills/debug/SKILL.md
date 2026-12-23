@@ -1,6 +1,6 @@
 ---
 name: debug
-description: "Find the real cause of a bug, failure or regression, then fix it with a test that would have caught it. Use when the user says \"why does…\", \"X is broken\", \"this used to work\", \"it fails since…\", when a check or deploy fails unexpectedly, or before fixing any bug whose cause isn't obvious."
+description: "Find the real cause of a bug and fix it with a test. Use when the user says \"why does…\", \"X is broken\", \"this used to work\", \"it fails since…\", when a check or deploy fails unexpectedly, or before fixing any bug whose cause isn't obvious. Reproduces first, narrows it down, and fixes the cause rather than the symptom."
 ---
 
 # debug
@@ -41,4 +41,5 @@ If you can't reproduce it:
 ## 4. Explain
 
 In plain words: what broke, why, why it wasn't caught, and what now prevents it.
-Post this as a `wright: debug` comment on the issue.
+Post this as a `wright: debug` comment on the issue (format: the `scope` skill's comment
+templates).

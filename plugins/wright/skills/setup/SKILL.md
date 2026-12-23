@@ -1,6 +1,6 @@
 ---
 name: setup
-description: "Write or update the project profile, `.agents/wright.md`, that every wright skill reads (checks, docs, deploys, limits, people, permissions). Use when a wright command finds no profile, when the user says \"set up wright here\", \"update the wright profile\" or \"check the profile\", or when the repository changed in ways the profile doesn't reflect."
+description: "Write or update the project profile, `.agents/wright.md`. Use when a wright command finds no profile, when the user says \"set up wright here\", \"update the wright profile\" or \"check the profile\", or when the repository changed in ways the profile doesn't reflect. Reads the repository first (checks, docs, deploys, limits, people, permissions) and asks only what it can't see."
 ---
 
 # setup
@@ -27,7 +27,8 @@ Read what exists; assume nothing:
 
 Copy `assets/profile-template.md` from this skill and fill in every section you can
 from what you found. Keep the section headings exactly as they are: other skills find
-sections by name. Prefer pointing at an existing document ("Commits: see the
+sections by name. In **Models**, fill in only the line for your own agent, and
+only with models you know you have; leave other agents out. Prefer pointing at an existing document ("Commits: see the
 contributing guide") over repeating it.
 
 ## 3. Confirm

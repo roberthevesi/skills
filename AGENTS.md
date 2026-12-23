@@ -10,8 +10,15 @@ any coding agent. Read this before adding or changing a skill.
   to a skill: `references/` for long material, `scripts/` for exact steps, `assets/` for
   templates.
 - Only files the plugin needs go in `plugins/wright/`. The Claude directory refuses
-  scripts, `AGENTS.md`, `CLAUDE.md` and similar files inside a plugin, so repository files
-  (checks, CI, contributor docs) stay at the root.
+  `AGENTS.md`, `CLAUDE.md` and similar files inside a plugin, and holds non-shell scripts
+  for manual review, so repository files (checks, CI, evals, contributor docs) stay at
+  the root.
+- The plugin's one script is the safety hook, `hooks/guard.sh`, run from
+  `hooks/hooks.json`. Keep it a plain POSIX shell script that only reads and decides,
+  start its path from the plugin root variable, and describe any change to what it does
+  in the plugin README, which the directory's security scan reads.
+- Issue comment formats live in `skills/scope/assets/comments.md`. A skill that posts a
+  new kind of `wright:` comment adds its template there.
 - `.claude-plugin/marketplace.json` at the root lists the plugin. Codex and Copilot read
   the same manifests. `npx skills` finds the skills under `plugins/wright/skills/`.
 - Keep each `SKILL.md` under about 200 lines. Move detail into `references/` and say when
@@ -27,8 +34,9 @@ any coding agent. Read this before adding or changing a skill.
   folder has `agents/openai.yaml` with `policy.allow_implicit_invocation: false`, so no
   agent starts them on its own. Their `description` is one line written for the user.
 - **Agent skills** (all others): the agent starts them when a command reaches that step
-  or the user's words match. Their `description` says what the skill does, then lists
-  the situations and phrases that should trigger it.
+  or the user's words match. Their `description` says what the skill does in a few
+  words, then "Use when…" with the phrases that should trigger it, within the first 150
+  characters: agents with many skills installed see only the start of a description.
 
 A command may run agent skills. No skill may run a command; tell the user which command
 to type instead.
@@ -68,6 +76,10 @@ to type instead.
 
 Run `node scripts/check-skills.mjs` before every commit. CI runs it on every push and
 pull request. With Claude Code installed, also run `claude plugin validate . --strict`.
+
+Before a release that changes descriptions, run the trigger tests with
+`scripts/run-evals.sh` (Claude Code must be signed in). Add a case in `evals/` for every
+new agent skill.
 
 ## Releases
 

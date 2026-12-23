@@ -30,6 +30,13 @@ claude plugin validate plugins/wright --strict
 
 CI runs the first check on every push and pull request.
 
+When you change a description or add an agent skill, also run the trigger tests in
+`evals/` (they run a real agent on your own account):
+
+```sh
+scripts/run-evals.sh
+```
+
 ## Releasing
 
 1. Bump `version` in `plugins/wright/.claude-plugin/plugin.json` and
