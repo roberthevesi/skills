@@ -178,6 +178,7 @@ for (const file of walk(pluginDir).filter((f) => textFile.test(f))) {
   const markdown = markdownFile.test(file);
   let previousBlank = true;
   let inList = false;
+  let inComment = false; // inside an HTML comment, where indentation means nothing
   readFileSync(file, "utf8")
     .split("\n")
     .forEach((line, i) => {
@@ -187,7 +188,14 @@ for (const file of walk(pluginDir).filter((f) => textFile.test(f))) {
       if (/https?:\/\/|www\./.test(line)) fail(where, `contains a web address: ${line.trim().slice(0, 80)}`);
       if (fence.test(line)) fail(where, "contains a code block");
       const blank = line.trim() === "";
-      if (markdown && !blank) {
+      const commentBefore = inComment;
+      if (markdown) {
+        const opens = line.lastIndexOf("<!--");
+        const closes = line.lastIndexOf("-->");
+        if (opens > closes) inComment = true;
+        else if (closes > -1) inComment = false;
+      }
+      if (markdown && !blank && !commentBefore) {
         if (previousBlank && !inList && /^( {4,}|\t)\S/.test(line)) fail(where, "contains an indented code block");
         if (listItem.test(line)) inList = true;
         else if (!/^\s/.test(line)) inList = false;
