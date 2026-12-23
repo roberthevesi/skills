@@ -163,10 +163,21 @@ function walk(dir) {
 }
 // Once the plugin is live, the directory refuses any update to a plugin that holds web
 // addresses or code blocks anywhere, even in files the update leaves unchanged.
-const allowedFile = /\.(md|markdown|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$/i;
-for (const file of walk(pluginDir).filter((f) => !allowedFile.test(f) && !f.endsWith(".DS_Store")))
+const textFile = /\.(md|markdown|txt|json|ya?ml)$/i;
+const imageFile = /\.(png|jpe?g|gif|webp|ico)$/i;
+const markdownFile = /\.(md|markdown)$/i;
+for (const file of walk(pluginDir).filter((f) => !textFile.test(f) && !imageFile.test(f) && !f.endsWith(".DS_Store")))
   fail(file.slice(root.length), "the directory refuses this file type (only Markdown, text, JSON, YAML and images)");
-for (const file of walk(pluginDir).filter((f) => /\.(md|json|ya?ml)$/.test(f))) {
+
+// A line opens a fenced code block, also inside block quotes ("> ```").
+const fence = /^\s*(>\s*)*(```|~~~)/;
+// A line indented four spaces or a tab after a blank line is an indented code block in
+// Markdown, unless it continues a list item.
+const listItem = /^\s*([-*+]|\d+[.)])\s/;
+for (const file of walk(pluginDir).filter((f) => textFile.test(f))) {
+  const markdown = markdownFile.test(file);
+  let previousBlank = true;
+  let inList = false;
   readFileSync(file, "utf8")
     .split("\n")
     .forEach((line, i) => {
@@ -174,7 +185,14 @@ for (const file of walk(pluginDir).filter((f) => /\.(md|json|ya?ml)$/.test(f))) 
       for (const [pattern, why] of forbidden)
         if (pattern.test(line)) fail(where, `${why}: ${line.trim().slice(0, 80)}`);
       if (/https?:\/\/|www\./.test(line)) fail(where, `contains a web address: ${line.trim().slice(0, 80)}`);
-      if (/^\s*(```|~~~)/.test(line)) fail(where, "contains a code block");
+      if (fence.test(line)) fail(where, "contains a code block");
+      const blank = line.trim() === "";
+      if (markdown && !blank) {
+        if (previousBlank && !inList && /^( {4,}|\t)\S/.test(line)) fail(where, "contains an indented code block");
+        if (listItem.test(line)) inList = true;
+        else if (!/^\s/.test(line)) inList = false;
+      }
+      previousBlank = blank;
     });
 }
 
