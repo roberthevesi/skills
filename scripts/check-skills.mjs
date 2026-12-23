@@ -1,0 +1,103 @@
+#!/usr/bin/env node
+// Checks every skill against the Agent Skills specification and this repository's
+// own rules (AGENTS.md). Run: node scripts/check-skills.mjs
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+
+const root = new URL("..", import.meta.url).pathname;
+const skillsDir = join(root, "skills");
+const COMMANDS = ["start", "ask", "plan", "design", "build", "audit", "release", "done"];
+const MAX_LINES = 200;
+const errors = [];
+const fail = (where, message) => errors.push(`${where}: ${message}`);
+
+function frontmatter(text) {
+  const match = text.match(/^---\n([\s\S]*?)\n---\n/);
+  if (!match) return null;
+  const fields = {};
+  for (const line of match[1].split("\n")) {
+    const pair = line.match(/^([a-z-]+):\s*(.*)$/);
+    if (pair) fields[pair[1]] = pair[2].replace(/^"(.*)"$/, "$1");
+  }
+  return fields;
+}
+
+const names = readdirSync(skillsDir).filter((entry) =>
+  statSync(join(skillsDir, entry)).isDirectory(),
+);
+const template = readFileSync(join(skillsDir, "setup/assets/profile-template.md"), "utf8");
+const profileSections = new Set(
+  [...template.matchAll(/^## (.+)$/gm)].map((heading) => heading[1].trim()),
+);
+
+for (const name of names) {
+  const where = `skills/${name}`;
+  const file = join(skillsDir, name, "SKILL.md");
+  if (!existsSync(file)) {
+    fail(where, "missing SKILL.md");
+    continue;
+  }
+  const text = readFileSync(file, "utf8");
+  const fields = frontmatter(text);
+  if (!fields) {
+    fail(where, "missing YAML frontmatter");
+    continue;
+  }
+
+  // Agent Skills specification.
+  if (fields.name !== name) fail(where, `name "${fields.name}" must equal the folder name`);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(fields.name ?? "") || fields.name.length > 64)
+    fail(where, "name must be lowercase letters, digits and single hyphens, at most 64 characters");
+  if (!fields.description) fail(where, "description is required");
+  else if (fields.description.length > 1024) fail(where, "description is longer than 1024 characters");
+
+  // Commands versus agent skills.
+  const isCommand = COMMANDS.includes(name);
+  const userOnly = fields["disable-model-invocation"] === "true";
+  const yamlPath = join(skillsDir, name, "agents/openai.yaml");
+  const explicitOnly =
+    existsSync(yamlPath) && /allow_implicit_invocation:\s*false/.test(readFileSync(yamlPath, "utf8"));
+  if (isCommand && !userOnly) fail(where, "a command needs disable-model-invocation: true");
+  if (isCommand && !explicitOnly)
+    fail(where, "a command needs agents/openai.yaml with policy.allow_implicit_invocation: false");
+  if (!isCommand && (userOnly || explicitOnly))
+    fail(where, "an agent skill must stay model-invoked (it is not in the command list)");
+
+  // Size.
+  const lines = text.split("\n").length;
+  if (lines > MAX_LINES) fail(where, `${lines} lines; move detail into references/ (limit ${MAX_LINES})`);
+
+  // References to other skills and to profile sections must resolve.
+  for (const [, skill] of text.matchAll(/the `([a-z0-9-]+)` skill/g))
+    if (!names.includes(skill)) fail(where, `refers to unknown skill "${skill}"`);
+  for (const [, skill] of text.matchAll(/Run `([a-z0-9-]+)`/g))
+    if (!names.includes(skill)) fail(where, `runs unknown skill "${skill}"`);
+  for (const [, section] of text.matchAll(/\*\*([A-Z][A-Za-z ]+)\*\* section/g))
+    if (!profileSections.has(section)) fail(where, `refers to unknown profile section "${section}"`);
+  if (!isCommand)
+    for (const [, command] of text.matchAll(/the `([a-z0-9-]+)` command/g))
+      if (!COMMANDS.includes(command)) fail(where, `refers to unknown command "${command}"`);
+}
+
+for (const command of COMMANDS)
+  if (!names.includes(command)) fail(`skills/${command}`, "command folder is missing");
+
+// Every skill is listed in the README.
+const readme = readFileSync(join(root, "README.md"), "utf8");
+for (const name of names)
+  if (!readme.includes(`| \`${name}\` |`)) fail("README.md", `skill "${name}" is not listed`);
+
+// Plugin and marketplace versions match.
+const plugin = JSON.parse(readFileSync(join(root, ".claude-plugin/plugin.json"), "utf8"));
+const marketplace = JSON.parse(readFileSync(join(root, ".claude-plugin/marketplace.json"), "utf8"));
+const entry = marketplace.plugins.find((item) => item.name === plugin.name);
+if (!entry) fail(".claude-plugin/marketplace.json", `no entry for plugin "${plugin.name}"`);
+else if (entry.version !== plugin.version)
+  fail(".claude-plugin", `plugin.json ${plugin.version} and marketplace.json ${entry.version} differ`);
+
+if (errors.length) {
+  console.error(errors.join("\n"));
+  console.error(`\n${errors.length} problem(s) in ${names.length} skills.`);
+  process.exit(1);
+}
+console.log(`${names.length} skills OK (${COMMANDS.length} commands, ${names.length - COMMANDS.length} agent skills).`);

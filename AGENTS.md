@@ -1,0 +1,62 @@
+# Writing skills in this repository
+
+This repository is a set of [Agent Skills](https://agentskills.io/specification) for
+any coding agent. Read this before adding or changing a skill.
+
+## Layout
+
+- One folder per skill: `skills/<name>/SKILL.md`. Supporting files sit next to it:
+  `references/` for long material, `scripts/` for exact steps, `assets/` for templates.
+- `.claude-plugin/` packages the folder as the `flow` plugin. Codex and Copilot read the
+  same manifest. `npx skills` reads `skills/` directly.
+- Keep each `SKILL.md` under about 200 lines. Move detail into `references/` and say when
+  to read it.
+
+## Two kinds of skill
+
+- **Commands** (`start`, `ask`, `plan`, `design`, `build`, `audit`, `release`, `done`):
+  the user types them. Each frontmatter has `disable-model-invocation: true`, and each
+  folder has `agents/openai.yaml` with `policy.allow_implicit_invocation: false`, so no
+  agent starts them on its own. Their `description` is one line written for the user.
+- **Agent skills** (all others): the agent starts them when a command reaches that step
+  or the user's words match. Their `description` says what the skill does, then lists
+  the situations and phrases that should trigger it.
+
+A command may run agent skills. No skill may run a command; tell the user which command
+to type instead.
+
+## Writing rules
+
+1. **Nothing project-specific.** No company, person, URL, account or secret. A skill that
+   needs a project fact reads it from the profile, `.agents/flow.md`, by section name. If
+   the section is missing, it says so and uses the documented fallback.
+2. **Portable wording.** Describe what to do, not which tool to call. Where an agent
+   feature helps (multiple-choice questions, sub-agents, worktrees, sending files), say
+   "if your agent can …" and give the fallback.
+3. **Running another skill.** Write "Run the `verify` skill." In every command, one line
+   explains how: invoke it by name through the agent's skill mechanism, or open its
+   `SKILL.md` in this plugin and follow it.
+4. **The issue is the memory.** Skills that change a task's state post one comment on its
+   issue, headed `flow: <skill>`, with the result and the next step. Never keep open work
+   as prose in documents.
+5. **Honest results.** Report only checks that ran. Name what was skipped and why.
+6. **The safety defaults in README.md hold in every skill.** A profile may tighten them,
+   never loosen them.
+7. **Plain language.** Short sentences, active voice, no jargon the user hasn't met. The
+   user reads these results on a phone.
+
+## Names
+
+- Lowercase letters, digits and single hyphens; the folder name equals `name`.
+- Never reuse a built-in command name of a major agent, such as `init` or `ship`.
+
+## Checks
+
+Run `node scripts/check-skills.mjs` before every commit. CI runs it on every push and
+pull request. With Claude Code installed, also run `claude plugin validate .`.
+
+## Releases
+
+Bump `version` in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`
+together, add a `CHANGELOG.md` entry, and tag `v<version>`. Installed plugins update when
+the version changes.

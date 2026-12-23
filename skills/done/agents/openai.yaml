@@ -1,0 +1,5 @@
+interface:
+  display_name: "Done"
+  short_description: "Finish or pause the session, then learn"
+policy:
+  allow_implicit_invocation: false

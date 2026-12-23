@@ -1,0 +1,5 @@
+interface:
+  display_name: "Start"
+  short_description: "See where things stand and what to run next"
+policy:
+  allow_implicit_invocation: false

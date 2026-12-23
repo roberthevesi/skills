@@ -1,0 +1,5 @@
+interface:
+  display_name: "Release"
+  short_description: "Deploy to an environment and check its health"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Plan"
+  short_description: "Think a task through and split it into issues"
+policy:
+  allow_implicit_invocation: false
