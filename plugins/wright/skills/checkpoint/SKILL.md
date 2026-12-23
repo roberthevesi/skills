@@ -1,6 +1,6 @@
 ---
 name: checkpoint
-description: "Save work in progress so another session can continue it (push the branch, record done, in progress and next on each issue, stop background jobs), or restore the picture after a pause, crash or usage limit. Use when pausing a session, when the user says \"I'm near my limit\", \"stop gracefully\", \"save where we are\", and at the start of a session to find unfinished work."
+description: "Save work in progress, or restore it after a pause. Use when the user says \"I'm near my limit\", \"stop gracefully\", \"save where we are\", or a session must stop part-way, and at the start of a session to find unfinished work. Pushes the branch, records done, in progress and next on each issue, and stops background jobs; restores the picture after a pause, crash or usage limit."
 ---
 
 # checkpoint
@@ -14,7 +14,8 @@ Nothing is lost when everything is on a pushed branch and on the issue.
 2. **Helpers and jobs:** list every helper, child session and background process
    this session started. Ask running helpers to save their own work and stop, then stop
    the processes by their ids.
-3. **Issues:** on each issue in progress, post a `wright: checkpoint` comment:
+3. **Issues:** on each issue in progress, post a `wright: checkpoint`
+   comment (format: the `scope` skill's comment templates):
    - **Done:** what is finished and verified.
    - **In progress:** what is half-done, the branch, and the exact file and step.
    - **Next:** the next concrete step.

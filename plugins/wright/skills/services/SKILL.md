@@ -1,6 +1,6 @@
 ---
 name: services
-description: "Change an outside service safely (an alert, a DNS record, a token, a webhook, a team member, a project setting). Snapshot first, show the exact change, apply the smallest change, read it back, and update the secrets inventory and runbook. Use when the user says \"rotate the token\", \"add an alert in…\", \"set up X in Cloudflare/Sanity/Google/GitHub\", or when a task needs a provider setting changed."
+description: "Change an outside service safely. Use when the user says \"rotate the token\", \"add an alert in…\", \"set up X in Cloudflare/Sanity/Google/GitHub\", or a task needs a provider setting changed (an alert, a DNS record, a token, a webhook, a team member). Snapshot first, show the exact change, apply the smallest one, read it back, and update the secrets inventory and runbook."
 ---
 
 # services
@@ -41,7 +41,8 @@ compare it with the proposal. A change isn't done until the read-back matches.
 
 - Update the secrets inventory (names, owners, expiry dates; never values) and the
   runbook the profile names.
-- Post a `wright: services` comment on the issue: before, after, how it was verified.
+- Post a `wright: services` comment on the issue (format: the `scope` skill's comment
+  templates): before, after, how it was verified.
 
 ## Never
 

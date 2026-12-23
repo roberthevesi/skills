@@ -24,6 +24,10 @@ Leave everything in a state the next session (any agent, any day) can pick up fr
 List what this session did: uncommitted changes, commits, pushed branches, pull
 requests (open and merged), issues touched, background processes and helpers started.
 
+Then go back through every message the user sent in this session and list each request
+they made, not only those on the issue. Mark each one done, not done, or moved to an
+issue.
+
 ## 2. Finish or pause
 
 Decide from the state, without asking:
@@ -61,7 +65,7 @@ and asks the user to accept each one.
 
 Reply concisely:
 
-1. Done this session.
+1. Done this session, and every request from step 1 that is not done, with why.
 2. Checks that ran and their results; what wasn't verified and how to verify it.
 3. Pull requests, whether they merged, and their check results.
 4. Issues closed, updated and opened.

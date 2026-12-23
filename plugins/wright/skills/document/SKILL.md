@@ -1,6 +1,6 @@
 ---
 name: document
-description: "Update every document a change made untrue (decision records, specs, runbooks, user or editor guides, the status page, the docs index) and turn open work into issues instead of notes. Use after building or before merging, and when the user says \"update the docs\", \"write this down\" or \"record this decision\"."
+description: "Update the documents a change made untrue. Use when the user says \"update the docs\", \"write this down\" or \"record this decision\", after building, and before merging. Covers decision records, specs, runbooks, user or editor guides, the status page and the docs index; open work becomes issues, not notes."
 ---
 
 # document

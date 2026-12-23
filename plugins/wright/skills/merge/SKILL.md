@@ -1,6 +1,6 @@
 ---
 name: merge
-description: "Get verified work into the default branch. Commit in the project's style, open the pull request from its template with labels and closing links, check limits, merge as the project says, clean up branches and worktrees, close the issues. Use at the end of `build` or `done`, or when the user says \"merge it\", \"open the PR\", \"ship this\"."
+description: "Get verified work into the default branch. Use when the user says \"merge it\", \"open the PR\", \"ship this\", and at the end of `build` or `done`. Commits in the project's style, opens the pull request from its template with labels and closing links, checks limits, merges as the project says, cleans up branches and worktrees, and closes the issues."
 ---
 
 # merge
@@ -44,8 +44,14 @@ defaults: never push to the default branch, never force-push it.
 
 ## 5. Merge and clean up
 
-- Merge with the project's method (for example squash), waiting for checks if the
-  profile says so.
+- Never merge while a check has already failed.
+- Merge with the project's method (for example squash). Wait for running checks first
+  unless the profile says merges don't wait; then merge, wait for them afterwards, report
+  the result, and propose a fix on a new branch if one fails.
+- Wait with a command that blocks until the checks finish: the GitHub command-line tool
+  has a watch mode for pull request checks and for workflow runs, and your agent may
+  have its own watcher. Never sleep and look again in a loop; each look costs time and
+  tokens.
 - Delete the remote branch. Clean up the local branch and worktree as the profile's
   **Workspace** section says, only after the merge succeeded.
 - Confirm the issues closed; close any that the closing link didn't, with evidence.

@@ -1,6 +1,6 @@
 ---
 name: screenshots
-description: "Capture high-resolution before-and-after screenshots of every page or component a change affects, at desktop and mobile size, with hover and focus states, and check each image before sending it. Use after any visible change, during design and review, and when the user says \"show me\", \"before and after\", \"render it\" or \"send screenshots\"."
+description: "Capture before-and-after screenshots of a visible change. Use when the user says \"show me\", \"before and after\", \"render it\" or \"send screenshots\", after any visible change, and during design and review. High resolution, desktop and mobile size, hover and focus states, and every image checked before it is sent."
 ---
 
 # screenshots

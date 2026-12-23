@@ -1,6 +1,6 @@
 ---
 name: limits
-description: "Compare today's usage with every quota and cost limit the project cares about (writes per day, CI minutes, CPU, CMS or email quotas) and answer go, slow down, or stop, with the numbers. Refuses anything that would start costing money. Use before merges, deploys and measurements, and when the user asks \"are we within limits?\", \"is this free?\" about current usage, or \"how much have we used?\"."
+description: "Check usage against quotas and cost limits. Use when the user asks \"are we within limits?\", \"how much have we used?\" or \"is this free?\" about current usage, and before merges, deploys and measurements. Answers go, slow down or stop with the numbers (writes per day, CI minutes, CPU, CMS or email quotas), and refuses anything that would start costing money."
 ---
 
 # limits

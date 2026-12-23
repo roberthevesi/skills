@@ -1,6 +1,6 @@
 ---
 name: scope
-description: "Turn a task, idea, bug or finding into a clear issue (problem, \"Done when\", out of scope, labels), or review the open backlog. Use when work has no issue yet, an issue is vague, a follow-up or finding must be filed, or the user asks \"what can we do now?\", \"what's blocked?\", \"clean up the backlog\"."
+description: "Turn a task, idea, bug or finding into a clear issue, or review the backlog. Use when the user asks \"what can we do now?\", \"what's blocked?\", \"clean up the backlog\", when work has no issue, an issue is vague, or a follow-up must be filed. Writes the problem, \"Done when\", out of scope and labels, and holds the templates for wright's issue comments."
 ---
 
 # scope
@@ -9,6 +9,12 @@ A clear issue is one any agent could finish without asking the user again. Read 
 profile's **Tracker** and **People** sections for where issues live, their templates,
 labels and milestones. Without a Tracker section: use the repository's GitHub issues
 if it has a GitHub remote, otherwise ask where tasks are tracked.
+
+## Comment templates
+
+Every `wright:` comment on an issue follows `assets/comments.md` in this skill. Other
+skills point here for the format, and `start` and `checkpoint` rely on it to find where
+work stands.
 
 ## Find before you create
 

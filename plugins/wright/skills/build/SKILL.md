@@ -22,6 +22,10 @@ honest report of what stopped it.
 - `away` means the user is not watching: never wait. Put questions on the issue, take
   the recommended option only when it is easy to undo, skip the parts that need the
   user, and finish everything else.
+- With `away`, keep a running log: after each finished step, add a short `wright: build`
+  progress entry to the issue (done, what you decided without the user and why, next).
+  A restarted session continues from the log, and the user sees every call made without
+  them.
 
 ## 1. Workspace
 
@@ -29,6 +33,11 @@ Follow the profile's **Workspace** section: work in the session's own worktree a
 branch, never in another session's.
 
 ## 2. Is it ready?
+
+First list every request in the user's message, including each "and also…" and each
+page or item they named. Make each one an item under the issue's "Done when", or a new
+issue through the `scope` skill when it belongs elsewhere. Nothing the user asked for
+may exist only in the chat.
 
 For each issue, read the issue, its comments, its plan, its decisions and its design.
 
@@ -66,9 +75,11 @@ the user, stop with the pull request open.
 
 ## 7. Report
 
-Post a `wright: build` comment on each issue, then reply with:
+Post a `wright: build` comment on each issue (format: the `scope` skill's comment
+templates), then reply with:
 
 1. **Done and verified:** what changed, with the pull request links.
+   Then each request from step 2: done, or not done and why.
 2. **Not verified:** what couldn't be checked here, and how to check it.
 3. **Screenshots:** sent, and which ones you reviewed.
 4. **Needs you:** a click-by-click list of steps only the user can take.

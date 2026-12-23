@@ -1,6 +1,6 @@
 ---
 name: review
-description: "Read a diff critically against its issue's \"Done when\" and the project's rules, and report only real problems, most severe first. Use during `verify`, when auditing a pull request, or when the user says \"review this\", \"review PR #…\", \"is this diff OK?\"."
+description: "Review a diff and report only real problems. Use when the user says \"review this\", \"review PR #…\", \"is this diff OK?\", during `verify`, and when auditing a pull request. Checks the issue's \"Done when\" and the project's rules, confirms every finding a second time, and lists them most severe first."
 ---
 
 # review
@@ -28,6 +28,16 @@ project's rules (the profile and the conventions document it points to).
 
 Read the code around each suspect line before reporting it. Drop a finding you can't
 show with a concrete input or scenario.
+
+If your agent has its own built-in code review, run it on the same diff and merge its
+findings into yours rather than reporting the same problem twice.
+
+## Confirm every finding
+
+Check each remaining finding a second time, from scratch. If your agent can start a
+fresh helper, give it only the diff, the finding and the rule it breaks, and ask it to
+confirm or refute the finding. Otherwise re-read the code as if someone else had
+reported the finding to you. Report only the findings that survive.
 
 ## Report
 

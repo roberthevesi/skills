@@ -1,6 +1,6 @@
 ---
 name: sweep
-description: "After one instance of a problem is fixed, find every sibling (same component, style, content type, language, template or screen), fix the odd ones out, and add a check so it can't come back. Use after any fix that could repeat elsewhere, and when the user says \"fix it everywhere\", \"are there others like this?\", \"make them all consistent\", or asks how a mistake was missed."
+description: "Fix every sibling of a problem that was just fixed. Use when the user says \"fix it everywhere\", \"are there others like this?\", \"make them all consistent\", asks how a mistake was missed, or after any fix that could repeat elsewhere. Finds siblings (same component, style, content type, language, template or screen), fixes the odd ones out, and adds a check so it can't come back."
 ---
 
 # sweep

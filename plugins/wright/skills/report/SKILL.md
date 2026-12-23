@@ -1,6 +1,6 @@
 ---
 name: report
-description: "Write a progress update for someone non-technical (a client, a manager, a reviewer) covering a period, with screenshots of visible changes and the questions waiting on them. Use after a deploy to a review environment, and when the user says \"write an update for…\", \"what changed since…\", \"prepare for my meeting with…\"."
+description: "Write a progress update for a non-technical reader (a client, a manager, a reviewer). Use when the user says \"write an update for…\", \"what changed since…\", \"prepare for my meeting with…\", and after a deploy to a review environment. Covers a period, with screenshots of visible changes and the questions waiting on the reader."
 ---
 
 # report

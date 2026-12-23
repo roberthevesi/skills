@@ -44,7 +44,8 @@ List every choice that changes the outcome and that only the user can make. Run 
 
 ## 4. Write the plan
 
-Post it on the issue as a `wright: plan` comment:
+Post it on the issue as a `wright: plan` comment (format: the `scope` skill's comment
+templates):
 
 - **Approach:** two or three sentences.
 - **Changes:** by area, with real paths.
@@ -65,6 +66,9 @@ has independent parts, or would take one session more than a few hours.
   section it implements, and "Blocked by #N" where order matters.
 - Mark which parts can be built side by side: parts that touch different files.
 - Link every child from the parent.
+- **Check coverage:** every "Done when" item on the parent must appear in at least one
+  child's "Done when". For each item no child covers, add it to a child, or mark it
+  "Needs clarification" on the parent and put it to the user. Never drop one silently.
 
 ## 6. Approval
 

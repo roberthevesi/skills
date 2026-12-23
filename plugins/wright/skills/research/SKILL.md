@@ -1,6 +1,6 @@
 ---
 name: research
-description: "Answer a question that depends on outside facts (a provider's limits or prices, an API, a library choice, whether something is free or supported) from primary sources, with links and dates. Use when the user asks \"is this free?\", \"compare A and B\", \"does X support Y?\", \"what's the limit?\", or before any decision or plan that relies on such facts."
+description: "Answer a question that depends on outside facts. Use when the user asks \"is this free?\", \"compare A and B\", \"does X support Y?\", \"what's the limit?\", or before any decision or plan that relies on such facts (a provider's limits or prices, an API, a library choice). Reads primary sources and cites each fact with its link and date."
 ---
 
 # research
@@ -29,7 +29,8 @@ trust and why.
 
 ## 3. Answer
 
-Reply, and post as a `wright: research` comment on the issue when there is one:
+Reply, and post as a `wright: research` comment on the issue when there is one (format:
+the `scope` skill's comment templates):
 
 - **Answer:** one or two sentences.
 - **Evidence:** each fact with its source link and the date read.

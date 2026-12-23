@@ -4,6 +4,39 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-12-23
+
+### Added
+
+- A safety hook for Claude Code: it refuses pushes to the default branch and asks before
+  anything that looks like a production deploy, including commands listed under the
+  profile's new "Production deploy commands" line.
+- Templates for every `wright:` issue comment, in the `scope` skill, so `start` and
+  `checkpoint` can read where work stands.
+- A **Models** profile section: `delegate` gives helpers the fast, standard or strongest
+  tier, mapped to models per agent.
+- `plan` checks that every "Done when" item on the parent issue is covered by a child.
+- `review` confirms every finding a second time and folds in the agent's built-in review.
+- `build` turns every request in your message into a "Done when" item, and `done` checks
+  every request made in the session.
+- `build … away` keeps a running log on the issue.
+- `learn` can learn from recent sessions, not only the current one.
+- `decide` follows the profile's `Questions:` line (for example "one at a time").
+- Trigger tests in `evals/`, run with `scripts/run-evals.sh`.
+
+### Changed
+
+- Agent skill descriptions start with their trigger phrases, so agents that shorten
+  descriptions still see them. The check script enforces this.
+- `merge` and `deploy` wait for checks and deploys with a blocking watch instead of
+  sleeping and looking again. `merge` never merges after a check has failed.
+- `deploy` follows semver.org for versions before 1.0.0 and never picks 1.0.0 on its own.
+
+### Fixed
+
+- `verify` said "the changed wright" where it meant "the changed user flow", a leftover
+  from the rename.
+
 ## [0.4.2] - 2026-12-23
 
 ### Changed
@@ -90,6 +123,7 @@ All notable changes to this project are documented here. The format follows
 - Eight commands (`start`, `ask`, `plan`, `design`, `build`, `audit`, `release`,
   `done`) and twenty agent skills, driven by a per-project profile in `.agents/flow.md`.
 
+[0.5.0]: https://github.com/roberthevesi/skills/compare/v0.4.2...v0.5.0
 [0.4.2]: https://github.com/roberthevesi/skills/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/roberthevesi/skills/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/roberthevesi/skills/compare/v0.3.1...v0.4.0

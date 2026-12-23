@@ -37,6 +37,7 @@ wright-profile: 1
 - Sam (developer): approves plans and merges.
 - Lee (marketing): approves designs and copy; label `waiting:design`.
 - Reviewers per environment: staging, Lee.
+- Questions: one at a time.
 
 ## Permissions
 
@@ -45,6 +46,7 @@ wright-profile: 1
 - Ask first: changes in the CMS's production space, DNS changes.
 - Never without an explicit yes: promoting to production.
 - Stops: plan approval, design choice. Production always stops.
+- Production deploy commands: `git push origin v` (a `v*` tag deploys production).
 
 ## Checks
 
@@ -101,6 +103,7 @@ npm run test:e2e       # when pages, forms or navigation changed
   the latest `v*` tag for production.
 - Errors, logs and alerts: Vercel logs; error alerts arrive by email.
 - Roll back: promote the previous deployment in Vercel.
+- Launch release: launched; versions follow the 1.x rules.
 - Record a release in: GitHub Releases.
 
 ## Limits
@@ -119,6 +122,11 @@ npm run test:e2e       # when pages, forms or navigation changed
 - Naming: per-environment resources end in `-staging` or `-production`.
 - Secrets inventory: `docs/operations/secrets.md` (names and expiry dates only).
 - Runbook: `docs/operations/runbook.md`.
+
+## Models
+
+- Tiers: fast (read-only searches), standard (writing code), strongest (reviewing)
+- Claude Code: fast = Haiku, standard = Sonnet (medium effort), strongest = Opus
 
 ## Extensions
 

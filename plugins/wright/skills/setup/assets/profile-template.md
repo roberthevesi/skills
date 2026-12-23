@@ -46,6 +46,7 @@ wright-profile: 1
 - <name or role>: <what they approve or decide; owner label if any>
 - Reviewers per environment: <e.g. STAGING: the client>
 - Never contact: <e.g. never email the client from test environments>
+- Questions: <how the user likes decisions asked: one at a time | up to four at a time>
 
 ## Permissions
 
@@ -58,6 +59,8 @@ wright-profile: 1
 - Ask first: <e.g. changes to shared provider accounts, writes to production data>
 - Never without an explicit yes: <e.g. deploying staging, load tests>
 - Stops: plan approval, design choice, <protected environments>. Production always stops.
+- Production deploy commands: <text found only in commands that deploy production, in
+  backticks, e.g. `deploy-prod`; the safety hook asks before running any of them>
 
 ## Checks
 
@@ -128,6 +131,7 @@ wright-profile: 1
 - How to tell what each environment runs: <a tag, a deployed commit, the last workflow run>
 - Errors, logs and alerts: <where they live>
 - Roll back: <how>
+- Launch release: <e.g. 1.0.0 is the launch release (issue #N); empty once launched>
 - Record a release in: <e.g. status page, release notes>
 
 ## Limits
@@ -148,6 +152,15 @@ wright-profile: 1
 - Naming: <e.g. suffix " (DEV)", " (STAGING)", " (PROD)" on per-environment resources; create all of them>
 - Secrets inventory: <file or script; names and expiry only>
 - Runbook: <path>
+
+## Models
+
+<!-- Read by delegate when it starts helpers, if the agent can choose their model.
+     Without it: helpers use the session's model. Name models only for the agents you
+     use; an agent without a line picks its own closest models. -->
+
+- Tiers: fast (read-only searches), standard (writing code), strongest (reviewing)
+- <agent>: fast = <model>, standard = <model and effort>, strongest = <model>
 
 ## Extensions
 
