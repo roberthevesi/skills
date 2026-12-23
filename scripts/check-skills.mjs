@@ -98,6 +98,16 @@ const readme = readFileSync(join(root, "README.md"), "utf8");
 for (const name of names)
   if (!readme.includes(`| \`${name}\` |`)) fail("README.md", `skill "${name}" is not listed`);
 
+// Every agent skill has a trigger test, so a description that stops starting it is caught.
+for (const name of names.filter((name) => !COMMANDS.includes(name))) {
+  const test = `evals/${name}-triggers`;
+  const grader = join(root, test, "graders/skill-fired.md");
+  if (!existsSync(join(root, test, "prompt.md")) || !existsSync(grader))
+    fail(test, `agent skill "${name}" needs a trigger test (prompt.md and graders/skill-fired.md)`);
+  else if (!readFileSync(grader, "utf8").includes(`(?:wright:)?${name}"`))
+    fail(test, `the grader must look for the "${name}" skill`);
+}
+
 // Plugin and marketplace versions match.
 const plugin = JSON.parse(readFileSync(join(pluginDir, ".claude-plugin/plugin.json"), "utf8"));
 const marketplace = JSON.parse(readFileSync(join(root, ".claude-plugin/marketplace.json"), "utf8"));
