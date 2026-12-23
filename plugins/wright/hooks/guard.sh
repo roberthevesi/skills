@@ -111,7 +111,7 @@ if [ -f "$profile" ]; then
   # a heading or plain text.
   awk '/^- Production deploy commands:/ { on = 1; print; next }
        on && /^[[:space:]]*$/ { next }
-       on && /^( *\t| {2,})/ { print; next }
+       on && /^(  | *\t)/ { print; next }
        { on = 0 }' "$profile" |
     grep -o '`[^`]*`' | tr -d '`' |
     while IFS= read -r pattern; do
