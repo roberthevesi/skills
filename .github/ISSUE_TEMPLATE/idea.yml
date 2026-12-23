@@ -1,0 +1,16 @@
+name: Idea
+description: Suggest a new skill or a change to an existing one.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The situation, not the solution. What did you have to do by hand?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help
+      description: A new skill, a change to an existing one, or a new profile section.

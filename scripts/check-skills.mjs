@@ -95,6 +95,22 @@ if (!entry) fail(".claude-plugin/marketplace.json", `no entry for plugin "${plug
 else if (entry.version !== plugin.version)
   fail(".claude-plugin", `plugin.json ${plugin.version} and marketplace.json ${entry.version} differ`);
 
+// The profile reference and the example cover exactly the template's sections.
+for (const file of ["docs/profile.md", "examples/flow.md"]) {
+  const headings = new Set(
+    [...readFileSync(join(root, file), "utf8").matchAll(/^## (.+)$/gm)].map((h) => h[1].trim()),
+  );
+  for (const section of profileSections)
+    if (!headings.has(section)) fail(file, `missing profile section "${section}"`);
+  for (const heading of headings)
+    if (!profileSections.has(heading)) fail(file, `section "${heading}" is not in the template`);
+}
+
+// The changelog has an entry for the current version.
+const changelog = readFileSync(join(root, "CHANGELOG.md"), "utf8");
+if (!changelog.includes(`## [${plugin.version}]`))
+  fail("CHANGELOG.md", `no entry for version ${plugin.version}`);
+
 if (errors.length) {
   console.error(errors.join("\n"));
   console.error(`\n${errors.length} problem(s) in ${names.length} skills.`);

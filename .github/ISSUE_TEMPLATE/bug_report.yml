@@ -1,0 +1,36 @@
+name: Bug report
+description: A command or skill did something wrong or unexpected.
+labels: [bug]
+body:
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version
+      placeholder: Claude Code 2.1, Codex 0.161, …
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command or skill
+      placeholder: /flow:build #12
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Paste the relevant output or the flow comment it left on your issue.
+    validations:
+      required: true
+  - type: textarea
+    id: profile
+    attributes:
+      label: Relevant part of your profile
+      description: The `.agents/flow.md` sections involved, with any private details removed.

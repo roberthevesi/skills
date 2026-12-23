@@ -1,91 +1,153 @@
 # flow
 
-Agent skills that take a piece of software work from idea to production, one focused
-session at a time. They work in any repository and with any coding agent that reads
-[Agent Skills](https://agentskills.io) (Claude Code, Codex, Copilot, Antigravity,
-Cursor and others).
+[![Check skills](https://github.com/roberthevesi/skills/actions/workflows/check.yml/badge.svg)](https://github.com/roberthevesi/skills/actions/workflows/check.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-You type eight commands. The agent starts the other twenty skills itself, when a
-command reaches that step or your words match them.
+A small set of commands for coding agents that takes a piece of work from idea to
+production, one short session at a time.
 
-## The eight commands
+You type eight commands. Everything else (writing issues, running checks, taking
+screenshots, opening pull requests, updating docs) is handled by skills the agent picks
+up on its own. Each session ends by writing its result on the GitHub issue, so the next
+session starts from the issue rather than from a long chat history.
 
-| Command | Use it to | Ends with |
-|---|---|---|
-| `start` | See where things stand and what to do next | The command to run next |
-| `ask` | Ask which command fits, or how a flow skill works | The exact command to type |
-| `plan` | Think a task through: scope, research, decisions, a plan split into issues | Issues ready to design or build |
-| `design` | See 2–3 real options before building, and pick one | The choice recorded on the issue |
-| `build` | Build, check, document and merge one or more issues | Merged work, issues closed |
-| `audit` | Find problems in one area without fixing them | One issue per finding |
-| `deploy` | Deploy to an environment, check its health, tell the people reviewing it | What is live where |
-| `done` | Finish or pause the session, then learn from it | The command for the next session |
+Works with Claude Code, Codex, GitHub Copilot, Cursor, Antigravity and any other agent
+that reads [Agent Skills](https://agentskills.io).
 
-Each command is meant for its own session. Every session writes its result on the
-issue and names the next command, so the next session (any agent, any day) starts
-from there instead of from a long chat history.
+## Quick start
 
-With the plugin installed, commands are namespaced: `/flow:build #412`. Installed with
-`npx skills`, they keep their bare names: `/build #412` in Claude Code, `$build #412`
-in Codex.
-
-## The skills the agent starts itself
-
-| Skill | What it does |
-|---|---|
-| `setup` | Writes the project profile, `.agents/flow.md` |
-| `scope` | Turns a task into a clear issue |
-| `research` | Checks outside facts against primary sources |
-| `decide` | Turns open choices into multiple-choice questions and records the answers |
-| `implement` | Writes the code, tests first where it can |
-| `debug` | Finds the cause of a bug and fixes it with a test |
-| `delegate` | Splits big work across helpers that run side by side |
-| `verify` | Runs the project's checks and proves the change works |
-| `review` | Reads a diff critically against the issue and the project's rules |
-| `sweep` | Fixes every sibling of something just fixed |
-| `screenshots` | Captures before and after at desktop and mobile size |
-| `document` | Updates every document a change made untrue |
-| `merge` | Commits, opens the pull request, merges and cleans up |
-| `health` | Checks an environment's pages, errors and alerts |
-| `limits` | Compares usage with quotas and refuses anything that would cost money |
-| `services` | Changes an outside service safely and reads the change back |
-| `report` | Writes a progress update for someone non-technical |
-| `checkpoint` | Saves and restores work in progress between sessions |
-| `learn` | Turns the session's corrections into checks, rules or memory |
-| `explain` | Explains a concept or a past decision in plain language |
-
-## The project profile
-
-Projects differ: how they run checks, where their documents live, how they deploy, what
-must never happen. Each repository describes this once in `.agents/flow.md`. The skills
-read it and never guess. The first command you run in a repository without one starts
-`setup`, which drafts the profile from the repository and asks only what it can't see.
-
-## Install
-
-### Claude Code
+Install the plugin in Claude Code:
 
 ```text
 /plugin marketplace add roberthevesi/skills
 /plugin install flow@roberthevesi
 ```
 
-### Codex and other agents
+Then open a session in your repository and run:
+
+```text
+/flow:start
+```
+
+The first time, flow reads your repository (scripts, CI, docs, labels, deploy setup),
+drafts a profile in `.agents/flow.md`, and asks only what it can't work out on its own.
+After that, `start` tells you where things stand and which command to run next.
+
+For other agents, see [Other agents](#other-agents).
+
+## How it works
+
+Most work goes through a few separate sessions:
+
+```text
+/flow:plan "let editors schedule posts"   # scope it, research, decide, split into issues
+/flow:design #41                          # build 2-3 real options, pick one
+/flow:build #41 #42                       # write the code, check it, update docs, merge
+/flow:deploy staging                      # deploy, check health, write an update for reviewers
+```
+
+Small fixes skip straight to `build`:
+
+```text
+/flow:build "the pricing cards wrap on small phones"
+```
+
+Every command posts a comment headed `flow: <command>` on the issue it worked on: what
+was done, what was decided, and the next command. You can stop at any point with
+`/flow:done` and pick up later, in another session or another agent, with
+`/flow:start`.
+
+Add `--away` to `plan` or `build` when you won't be watching. Questions go on the issue
+instead of stopping the work, and anything that needs you is listed at the end.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `start` | Shows your branch, open pull requests, issues, environment health and unfinished work, then suggests the next command. |
+| `ask` | Answers "which command should I use?", "how does build work?" or "why did it stop?". |
+| `plan` | Turns an idea or issue into a plan: scope, research, your decisions, then issues small enough for one build session each. No code. |
+| `design` | Builds two or three real options in the running app, shows them as screenshots, and records the one you pick. |
+| `build` | Writes the code for one or more issues, runs the checks, updates the docs and merges. Several issues run side by side when they touch different files. |
+| `audit` | Looks for problems in one area, or reviews a pull request, without changing anything. Files an issue for each finding worth fixing. |
+| `deploy` | Deploys to an environment, checks that it's healthy and drafts an update for the people reviewing it. Production always asks first. |
+| `done` | Finishes or pauses the session: merges finished work, saves a checkpoint for half-done work, and turns the session's corrections into lasting rules. |
+
+With the plugin they are namespaced (`/flow:build`). Installed with `npx skills` they
+keep their bare names (`/build` in Claude Code, `$build` in Codex).
+
+## Skills the agent runs on its own
+
+You never type these. The commands call them, and they also start when what you say
+matches them ("show me before and after", "is production OK?", "fix it everywhere").
+
+| Skill | Purpose |
+|---|---|
+| `setup` | Writes or updates the project profile. |
+| `scope` | Turns a task into a clear issue, or reviews the backlog. |
+| `research` | Answers questions about outside services and libraries from their official docs, with links. |
+| `decide` | Puts open choices to you as multiple-choice questions and records the answers. |
+| `implement` | Writes the code, test-first where there's a clean place for a test. |
+| `debug` | Reproduces a bug, finds the cause and fixes it with a test. |
+| `delegate` | Splits large work across helper agents that don't touch the same files. |
+| `verify` | Runs the project's checks and tries the change in the running app. |
+| `review` | Reviews a diff against the issue and the project's rules. |
+| `sweep` | After a fix, finds and fixes every other place with the same problem. |
+| `screenshots` | Takes before and after screenshots at desktop and mobile size. |
+| `document` | Updates the docs a change made out of date. |
+| `merge` | Commits, opens the pull request, merges and cleans up. |
+| `health` | Checks an environment's pages, errors and alerts. |
+| `limits` | Checks usage against quotas and stops anything that would cost money. |
+| `services` | Changes settings in outside services (alerts, DNS, tokens) and reads them back. |
+| `report` | Writes a progress update for a client or manager. |
+| `checkpoint` | Saves half-done work so another session can continue it. |
+| `learn` | Turns the session's corrections into tests, rules or memory. |
+| `explain` | Explains a concept or a past decision in plain language. |
+
+## The project profile
+
+Every project checks, documents and deploys differently. flow keeps those details out
+of the skills and in one file per repository, `.agents/flow.md`: which commands run the
+checks, where each kind of document lives, how each environment deploys, which usage
+limits matter, and what must never happen.
+
+`setup` writes it for you. See [docs/profile.md](docs/profile.md) for every section
+and [examples/flow.md](examples/flow.md) for a filled-in profile.
+
+## Other agents
+
+Install the skills with [`npx skills`](https://github.com/vercel-labs/skills), which
+links them into Codex, Cursor, Copilot, Antigravity and other agents it finds:
 
 ```sh
 npx skills add roberthevesi/skills
 ```
 
-Add `--project` to install into the current repository and pin the version in
-`skills-lock.json`, so every agent and cloud session there gets the same skills.
+Add `--project` to install them into the current repository and pin the version in
+`skills-lock.json`. Everyone working in the repository, and every cloud session, then
+gets the same version.
 
-## Safety defaults
+## Updating
+
+```sh
+claude plugin marketplace update roberthevesi
+claude plugin update flow@roberthevesi
+```
+
+Restart the session afterwards. With `npx skills`, run `npx skills update`. See the
+[changelog](CHANGELOG.md) for what changed.
+
+## Safety
 
 Whatever a profile says, the skills never push to the default branch directly, never
-deploy to production without your explicit yes, never enter passwords or payment
-details, and never turn on anything that costs money. A profile can only add
-restrictions to these.
+deploy to production without your yes in the chat, never type passwords or payment
+details, and never turn on anything that costs money. A profile can add restrictions,
+but not remove these.
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-MIT
+[MIT](LICENSE)

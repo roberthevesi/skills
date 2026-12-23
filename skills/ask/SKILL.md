@@ -34,7 +34,7 @@ Work out which kind of question it is:
 
 - **"What should I run?"** Recommend **one** command, or a short sequence when the work
   spans sessions. Give the exact text to type, one sentence on why, and what the
-  command will ask them. Example: an idea for a new page → `/flow:plan "…"`, then
+  command will ask them. Example: for an idea for a new page, `/flow:plan "…"`, then
   `/flow:design #N`, then `/flow:build #N`, each in its own session.
 - **"How does X work?" / "What does X do when…?"** Answer from that skill's text, and
   name the step you are describing.

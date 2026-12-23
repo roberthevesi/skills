@@ -11,6 +11,9 @@ any coding agent. Read this before adding or changing a skill.
   same manifest. `npx skills` reads `skills/` directly.
 - Keep each `SKILL.md` under about 200 lines. Move detail into `references/` and say when
   to read it.
+- `docs/profile.md` documents every profile section, `examples/flow.md` shows a filled-in
+  profile, and `skills/setup/assets/profile-template.md` is the blank one. Adding or
+  renaming a profile section means changing all three.
 
 ## Two kinds of skill
 
@@ -42,8 +45,8 @@ to type instead.
 5. **Honest results.** Report only checks that ran. Name what was skipped and why.
 6. **The safety defaults in README.md hold in every skill.** A profile may tighten them,
    never loosen them.
-7. **Plain language.** Short sentences, active voice, no jargon the user hasn't met. The
-   user reads these results on a phone.
+7. **Plain language.** Short sentences, active voice, no jargon the user hasn't met.
+   Results are often read on a phone.
 
 ## Names
 
@@ -53,10 +56,8 @@ to type instead.
 ## Checks
 
 Run `node scripts/check-skills.mjs` before every commit. CI runs it on every push and
-pull request. With Claude Code installed, also run `claude plugin validate .`.
+pull request. With Claude Code installed, also run `claude plugin validate . --strict`.
 
 ## Releases
 
-Bump `version` in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`
-together, add a `CHANGELOG.md` entry, and tag `v<version>`. Installed plugins update when
-the version changes.
+See [CONTRIBUTING.md](CONTRIBUTING.md#releasing).
