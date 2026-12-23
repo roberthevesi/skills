@@ -52,8 +52,8 @@ From the profile's **Tracker** section:
 - Open issues in the current milestone, counted by who must act next (the **People**
   section's owner labels; no owner label means the developer).
 - Issues marked ready to design or ready to build by earlier `plan` or `design` sessions
-  (the **Status** line of their latest `wright:` comment; the format is in the `scope`
-  skill's comment templates).
+  (the **Status** line of their latest `wright:` comment that has one; the format is in
+  the `scope` skill's comment templates).
 
 If the user named a task, search for the issue that matches it.
 
