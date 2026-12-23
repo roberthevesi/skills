@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-23
+
+### Changed
+
+- **Breaking:** renamed the plugin from `craft` to `wright` (an old word for a maker, as
+  in shipwright), because the Claude plugin directory already has a `craft` connector.
+  Commands are now `/wright:start`, `/wright:build` and so on, and the plugin installs as
+  `wright@roberthevesi`.
+- **Breaking:** the project profile moved from `.agents/craft.md` to `.agents/wright.md`,
+  and issue comments are headed `wright: <command>`. Rename an existing profile with
+  `git mv .agents/craft.md .agents/wright.md`.
+
 ## [0.3.1] - 2026-12-23
 
 ### Changed
@@ -59,6 +71,7 @@ All notable changes to this project are documented here. The format follows
 - Eight commands (`start`, `ask`, `plan`, `design`, `build`, `audit`, `release`,
   `done`) and twenty agent skills, driven by a per-project profile in `.agents/flow.md`.
 
+[0.4.0]: https://github.com/roberthevesi/skills/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/roberthevesi/skills/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/roberthevesi/skills/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/roberthevesi/skills/compare/v0.2.0...v0.2.1

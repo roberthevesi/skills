@@ -5,7 +5,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
-const pluginDir = join(root, "plugins/craft");
+const pluginDir = join(root, "plugins/wright");
 const skillsDir = join(pluginDir, "skills");
 const COMMANDS = ["start", "ask", "plan", "design", "build", "audit", "deploy", "done"];
 const MAX_LINES = 200;
@@ -34,7 +34,7 @@ const profileSections = new Set(
 );
 
 for (const name of names) {
-  const where = `plugins/craft/skills/${name}`;
+  const where = `plugins/wright/skills/${name}`;
   const file = join(skillsDir, name, "SKILL.md");
   if (!existsSync(file)) {
     fail(where, "missing SKILL.md");
@@ -85,7 +85,7 @@ for (const name of names) {
 }
 
 for (const command of COMMANDS)
-  if (!names.includes(command)) fail(`plugins/craft/skills/${command}`, "command folder is missing");
+  if (!names.includes(command)) fail(`plugins/wright/skills/${command}`, "command folder is missing");
 
 // Every skill is listed in the README.
 const readme = readFileSync(join(root, "README.md"), "utf8");
@@ -101,7 +101,7 @@ else if (entry.version !== plugin.version)
   fail(".claude-plugin", `plugin.json ${plugin.version} and marketplace.json ${entry.version} differ`);
 
 // The profile reference and the example cover exactly the template's sections.
-for (const file of ["docs/profile.md", "examples/craft.md"]) {
+for (const file of ["docs/profile.md", "examples/wright.md"]) {
   const headings = new Set(
     [...readFileSync(join(root, file), "utf8").matchAll(/^## (.+)$/gm)].map((h) => h[1].trim()),
   );

@@ -5,19 +5,19 @@ any coding agent. Read this before adding or changing a skill.
 
 ## Layout
 
-- The plugin lives in `plugins/craft/`: its manifest in `.claude-plugin/plugin.json`, its
+- The plugin lives in `plugins/wright/`: its manifest in `.claude-plugin/plugin.json`, its
   README, and one folder per skill in `skills/<name>/SKILL.md`. Supporting files sit next
   to a skill: `references/` for long material, `scripts/` for exact steps, `assets/` for
   templates.
-- Only files the plugin needs go in `plugins/craft/`. The Claude directory refuses
+- Only files the plugin needs go in `plugins/wright/`. The Claude directory refuses
   scripts, `AGENTS.md`, `CLAUDE.md` and similar files inside a plugin, so repository files
   (checks, CI, contributor docs) stay at the root.
 - `.claude-plugin/marketplace.json` at the root lists the plugin. Codex and Copilot read
-  the same manifests. `npx skills` finds the skills under `plugins/craft/skills/`.
+  the same manifests. `npx skills` finds the skills under `plugins/wright/skills/`.
 - Keep each `SKILL.md` under about 200 lines. Move detail into `references/` and say when
   to read it.
-- `docs/profile.md` documents every profile section, `examples/craft.md` shows a filled-in
-  profile, and `plugins/craft/skills/setup/assets/profile-template.md` is the blank one. Adding or
+- `docs/profile.md` documents every profile section, `examples/wright.md` shows a filled-in
+  profile, and `plugins/wright/skills/setup/assets/profile-template.md` is the blank one. Adding or
   renaming a profile section means changing all three.
 
 ## Two kinds of skill
@@ -36,7 +36,7 @@ to type instead.
 ## Writing rules
 
 1. **Nothing project-specific.** No company, person, URL, account or secret. A skill that
-   needs a project fact reads it from the profile, `.agents/craft.md`, by section name. If
+   needs a project fact reads it from the profile, `.agents/wright.md`, by section name. If
    the section is missing, it says so and uses the documented fallback.
 2. **Portable wording.** Describe what to do, not which tool to call. Where an agent
    feature helps (multiple-choice questions, sub-agents, worktrees, sending files), say
@@ -45,7 +45,7 @@ to type instead.
    explains how: invoke it by name through the agent's skill mechanism, or open its
    `SKILL.md` in this plugin and follow it.
 4. **The issue is the memory.** Skills that change a task's state post one comment on its
-   issue, headed `craft: <skill>`, with the result and the next step. Never keep open work
+   issue, headed `wright: <skill>`, with the result and the next step. Never keep open work
    as prose in documents.
 5. **Honest results.** Report only checks that ran. Name what was skipped and why.
 6. **The safety defaults in README.md hold in every skill.** A profile may tighten them,
