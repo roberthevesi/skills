@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2026-12-23
+
+### Changed
+
+- New icon: a wood shaving curling from a hand plane.
+
 ## [0.3.0] - 2026-12-23
 
 ### Changed
@@ -53,6 +59,7 @@ All notable changes to this project are documented here. The format follows
 - Eight commands (`start`, `ask`, `plan`, `design`, `build`, `audit`, `release`,
   `done`) and twenty agent skills, driven by a per-project profile in `.agents/flow.md`.
 
+[0.3.1]: https://github.com/roberthevesi/skills/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/roberthevesi/skills/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/roberthevesi/skills/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/roberthevesi/skills/compare/v0.1.0...v0.2.0

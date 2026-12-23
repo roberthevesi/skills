@@ -1,6 +1,6 @@
 {
   "name": "craft",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Take software work from idea to production one session at a time: eight commands you type, twenty skills the agent runs on its own, driven by a per-project profile in .agents/craft.md.",
   "author": {
     "name": "Robert Hevesi",
