@@ -1,5 +1,6 @@
 {
   "name": "wright",
+  "displayName": "Wright",
   "version": "0.5.0",
   "description": "Take software work from idea to production one session at a time: eight commands you type, twenty skills the agent runs on its own, driven by a per-project profile in .agents/wright.md.",
   "author": {
