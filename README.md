@@ -24,7 +24,11 @@ that reads [Agent Skills](https://agentskills.io).
 
 ## Quick start
 
-Install the plugin in Claude Code:
+wright is listed in Claude's plugin directory:
+
+**[Add wright to Claude](https://claude.ai/customize/plugins/id/e8034116-3475-44f8-8425-7b5223cb059b%40anthropic-plugin-directory)**
+
+Or install it from this repository in Claude Code:
 
 ```text
 /plugin marketplace add roberthevesi/skills
@@ -136,6 +140,9 @@ Add `--project` to install them into the current repository and pin the version 
 gets the same version.
 
 ## Updating
+
+Installed from Claude's plugin directory, new versions reach you through the directory.
+Installed from this repository, update it with:
 
 ```sh
 claude plugin marketplace update roberthevesi

@@ -135,12 +135,18 @@ function walk(dir) {
     return statSync(path).isDirectory() ? walk(path) : [path];
   });
 }
+// Once the plugin is live, the directory can also stop an update whose text adds web
+// addresses, unless they sit in the plugin's README or in plugin.json link fields.
+const linkAllowed = (file) => /\/plugins\/wright\/(README\.md|\.claude-plugin\/plugin\.json)$/.test(file);
 for (const file of walk(pluginDir).filter((f) => /\.(md|json|ya?ml)$/.test(f))) {
   readFileSync(file, "utf8")
     .split("\n")
     .forEach((line, i) => {
+      const where = `${file.slice(root.length)}:${i + 1}`;
       for (const [pattern, why] of forbidden)
-        if (pattern.test(line)) fail(`${file.slice(root.length)}:${i + 1}`, `${why}: ${line.trim().slice(0, 80)}`);
+        if (pattern.test(line)) fail(where, `${why}: ${line.trim().slice(0, 80)}`);
+      if (!linkAllowed(file) && /https?:\/\/|www\./.test(line))
+        fail(where, `contains a web address: ${line.trim().slice(0, 80)}`);
     });
 }
 
