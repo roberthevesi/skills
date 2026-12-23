@@ -13,9 +13,15 @@
 
 input=$(cat)
 
-# The command and working directory from the tool call (JSON strings, escapes kept).
-command=$(printf '%s' "$input" | sed -nE 's/.*"command"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)".*/\1/p' | head -n 1)
-cwd=$(printf '%s' "$input" | sed -nE 's/.*"cwd"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)".*/\1/p' | head -n 1)
+# Undo JSON string escapes (\\ \" \/ \n \t), so the command reads as the shell sees it.
+json_decode() {
+  awk '{ gsub(/\\\\/, "\001"); gsub(/\\"/, "\""); gsub(/\\\//, "/"); gsub(/\\n/, "\n");
+         gsub(/\\t/, "\t"); gsub(/\001/, "\\"); print }'
+}
+
+# The command and working directory from the tool call.
+command=$(printf '%s' "$input" | sed -nE 's/.*"command"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)".*/\1/p' | head -n 1 | json_decode)
+cwd=$(printf '%s' "$input" | sed -nE 's/.*"cwd"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)".*/\1/p' | head -n 1 | json_decode)
 [ -n "$command" ] || exit 0
 [ -d "$cwd" ] || cwd=$(pwd)
 
@@ -25,7 +31,7 @@ decide() { # decision, reason
 }
 
 # Split chained commands so each part is checked on its own.
-parts=$(printf '%s\n' "$command" | sed -E 's/\\n/\n/g; s/(&&|\|\||;|\|)/\n/g')
+parts=$(printf '%s\n' "$command" | sed -E 's/(&&|\|\||;|\|)/\n/g')
 
 # The branches a push from this directory must never reach. When origin/HEAD is unknown,
 # protect both common defaults rather than guess one.
@@ -73,8 +79,9 @@ verdict=$(printf '%s\n' "$parts" | {
     fi
     printf '%s\n' "$part" | grep -Eq '(^|[[:space:]])git([[:space:]]+-C[[:space:]]+[^[:space:]]+)?[[:space:]]+push([[:space:]]|$)' || continue
     here=$dir
-    other=$(printf '%s' "$part" | sed -nE 's/.*git[[:space:]]+-C[[:space:]]+([^[:space:]]+)[[:space:]]+push.*/\1/p')
+    other=$(printf '%s' "$part" | sed -nE 's/.*git[[:space:]]+-C[[:space:]]+([^[:space:]]+)[[:space:]]+push.*/\1/p' | tr -d "\"'")
     if [ -n "$other" ]; then
+      if [ "${other#\~/}" != "$other" ]; then other=$HOME/${other#\~/}; fi
       if printf '%s' "$other" | grep -q '^/'; then here=$other; else here=$dir/$other; fi
     fi
     result=$(check_push "$here" "$(printf '%s' "$part" | sed -E 's/.*[[:space:]]push//')")
@@ -98,11 +105,12 @@ printf '%s\n' "$parts" | grep -Eiq 'wrangler[[:space:]].*deploy.*(--env[[:space:
 root=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null || printf '%s' "$cwd")
 profile="$root/.agents/wright.md"
 if [ -f "$profile" ]; then
-  # The bullet runs on through blank lines and indented lines, and ends at the next line
-  # that starts at the margin (another bullet, a heading or plain text).
+  # As in Markdown, the bullet runs on through blank lines and lines indented to its
+  # content (two spaces or a tab), and ends at anything less indented: another bullet,
+  # even one indented by a single space, a heading or plain text.
   awk '/^- Production deploy commands:/ { on = 1; print; next }
        on && /^[[:space:]]*$/ { next }
-       on && /^[[:space:]]+[^[:space:]]/ { print; next }
+       on && /^(  |\t)/ { print; next }
        { on = 0 }' "$profile" |
     grep -o '`[^`]*`' | tr -d '`' |
     while IFS= read -r pattern; do
