@@ -8,9 +8,6 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- A safety hook for Claude Code: it refuses pushes to the default branch and asks before
-  anything that looks like a production deploy, including commands listed under the
-  profile's new "Production deploy commands" line.
 - Templates for every `wright:` issue comment, in the `scope` skill, so `start` and
   `checkpoint` can read where work stands.
 - A **Models** profile section: `delegate` gives helpers the fast, standard or strongest

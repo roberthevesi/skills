@@ -159,12 +159,6 @@ deploy to production without your yes in the chat, never type passwords or payme
 details, and never turn on anything that costs money. A profile can add restrictions,
 but not remove these.
 
-In Claude Code, a hook enforces the first two rules even if an instruction is missed: it
-refuses any push to the default branch, and asks for your approval before anything that
-looks like a production deploy (a published GitHub release, a `--prod` deploy, a
-production workflow, or a command your profile lists under "Production deploy
-commands"). Other agents rely on the skills' instructions alone.
-
 ## Privacy
 
 wright collects nothing and sends nothing anywhere itself. See [PRIVACY.md](PRIVACY.md).

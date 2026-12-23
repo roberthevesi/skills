@@ -9,9 +9,7 @@ Robert Hevesi.
 
 wright is a set of written instructions (Agent Skills) for coding agents such as Claude
 Code and Codex. It has no servers, no accounts, no analytics and no telemetry. It
-contains no code that runs when you install it. Its one shell script, a safety hook that
-checks commands before Claude Code runs them, reads the command and your repository's
-branches and profile on your machine, and sends nothing anywhere.
+contains no code that runs when you install it.
 
 ## What wright collects
 

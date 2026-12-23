@@ -59,8 +59,6 @@ wright-profile: 1
 - Ask first: <e.g. changes to shared provider accounts, writes to production data>
 - Never without an explicit yes: <e.g. deploying staging, load tests>
 - Stops: plan approval, design choice, <protected environments>. Production always stops.
-- Production deploy commands: <text found only in commands that deploy production, in
-  backticks, e.g. `deploy-prod`; the safety hook asks before running any of them>
 
 ## Checks
 
