@@ -1,10 +1,18 @@
-# wright
+<p align="center">
+  <img src="plugins/wright/.claude-plugin/icon.png" width="120" alt="wright logo: a wood shaving curling from a hand plane">
+</p>
 
-[![Check skills](https://github.com/roberthevesi/skills/actions/workflows/check.yml/badge.svg)](https://github.com/roberthevesi/skills/actions/workflows/check.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<h1 align="center">wright</h1>
 
-A small set of commands for coding agents that takes a piece of work from idea to
-production, one short session at a time.
+<p align="center">
+  A small set of commands for coding agents that takes a piece of work from idea to
+  production, one short session at a time.
+</p>
+
+<p align="center">
+  <a href="https://github.com/roberthevesi/skills/actions/workflows/check.yml"><img src="https://github.com/roberthevesi/skills/actions/workflows/check.yml/badge.svg" alt="Check skills"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+</p>
 
 You type eight commands. Everything else (writing issues, running checks, taking
 screenshots, opening pull requests, updating docs) is handled by skills the agent picks
