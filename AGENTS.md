@@ -82,8 +82,8 @@ Run `node scripts/check-skills.mjs` before every commit. CI runs it on every pus
 pull request. With Claude Code installed, also run `claude plugin validate . --strict`.
 
 Before a release that changes descriptions, run the trigger tests with
-`scripts/run-evals.sh` (Claude Code must be signed in). Add a case in `evals/` for every
-new agent skill.
+`scripts/run-evals.sh` (Claude Code must be signed in). Every agent skill
+needs a case in `evals/<name>-triggers/`; the check script enforces this.
 
 ## Releases
 
