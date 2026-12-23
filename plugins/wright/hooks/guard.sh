@@ -13,9 +13,15 @@
 
 input=$(cat)
 
-# The command and working directory from the tool call (JSON strings, escapes kept).
-command=$(printf '%s' "$input" | sed -nE 's/.*"command"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)".*/\1/p' | head -n 1)
-cwd=$(printf '%s' "$input" | sed -nE 's/.*"cwd"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)".*/\1/p' | head -n 1)
+# Undo JSON string escapes (\\ \" \/ \n \t), so the command reads as the shell sees it.
+json_decode() {
+  awk '{ gsub(/\\\\/, "\001"); gsub(/\\"/, "\""); gsub(/\\\//, "/"); gsub(/\\n/, "\n");
+         gsub(/\\t/, "\t"); gsub(/\001/, "\\"); print }'
+}
+
+# The command and working directory from the tool call.
+command=$(printf '%s' "$input" | sed -nE 's/.*"command"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)".*/\1/p' | head -n 1 | json_decode)
+cwd=$(printf '%s' "$input" | sed -nE 's/.*"cwd"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)".*/\1/p' | head -n 1 | json_decode)
 [ -n "$command" ] || exit 0
 [ -d "$cwd" ] || cwd=$(pwd)
 
@@ -25,7 +31,7 @@ decide() { # decision, reason
 }
 
 # Split chained commands so each part is checked on its own.
-parts=$(printf '%s\n' "$command" | sed -E 's/\\n/\n/g; s/(&&|\|\||;|\|)/\n/g')
+parts=$(printf '%s\n' "$command" | sed -E 's/(&&|\|\||;|\|)/\n/g')
 
 # The branches a push from this directory must never reach. When origin/HEAD is unknown,
 # protect both common defaults rather than guess one.
@@ -42,7 +48,7 @@ check_push() { # dir, arguments after "push"
     echo "deny every branch"; return
   fi
   # Positional words after the remote are refspecs; HEAD and @ mean the current branch.
-  refs=$(printf '%s\n' "$args" | tr ' ' '\n' | grep -Ev '^(-.*)?$' | sed -n '2,$p')
+  refs=$(printf '%s\n' "$args" | tr ' \t' '\n\n' | grep -Ev '^(-.*)?$' | sed -n '2,$p')
   for branch in $(protected_branches "$dir"); do
     for ref in $refs; do
       dest=${ref#+}; dest=${dest##*:}; dest=${dest#refs/heads/}
@@ -63,14 +69,19 @@ verdict=$(printf '%s\n' "$parts" | {
   dir=$cwd
   while IFS= read -r part; do
     part=$(printf '%s' "$part" | sed -E 's/^[[:space:]]+//')
+    # A failed cd leaves the shell where it was, so only follow one that can succeed.
     if printf '%s\n' "$part" | grep -Eq '^cd[[:space:]]+[^[:space:]]'; then
       target=$(printf '%s' "$part" | sed -E 's/^cd[[:space:]]+//; s/[[:space:]]+$//' | tr -d "\"'")
-      if printf '%s' "$target" | grep -q '^/'; then dir=$target; else dir=$dir/$target; fi
+      if [ "$target" = "~" ]; then target=$HOME
+      elif [ "${target#\~/}" != "$target" ]; then target=$HOME/${target#\~/}; fi
+      if ! printf '%s' "$target" | grep -q '^/'; then target=$dir/$target; fi
+      [ -d "$target" ] && dir=$target
     fi
     printf '%s\n' "$part" | grep -Eq '(^|[[:space:]])git([[:space:]]+-C[[:space:]]+[^[:space:]]+)?[[:space:]]+push([[:space:]]|$)' || continue
     here=$dir
-    other=$(printf '%s' "$part" | sed -nE 's/.*git[[:space:]]+-C[[:space:]]+([^[:space:]]+)[[:space:]]+push.*/\1/p')
+    other=$(printf '%s' "$part" | sed -nE 's/.*git[[:space:]]+-C[[:space:]]+([^[:space:]]+)[[:space:]]+push.*/\1/p' | tr -d "\"'")
     if [ -n "$other" ]; then
+      if [ "${other#\~/}" != "$other" ]; then other=$HOME/${other#\~/}; fi
       if printf '%s' "$other" | grep -q '^/'; then here=$other; else here=$dir/$other; fi
     fi
     result=$(check_push "$here" "$(printf '%s' "$part" | sed -E 's/.*[[:space:]]push//')")
@@ -94,7 +105,14 @@ printf '%s\n' "$parts" | grep -Eiq 'wrangler[[:space:]].*deploy.*(--env[[:space:
 root=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null || printf '%s' "$cwd")
 profile="$root/.agents/wright.md"
 if [ -f "$profile" ]; then
-  awk '/^- Production deploy commands:/ { on = 1; print; next } on && /^[[:space:]]+[^[:space:]]/ { print; next } { on = 0 }' "$profile" |
+  # As in Markdown, the bullet runs on through blank lines and lines indented to its
+  # content (two or more spaces, or any tab in the indent, which reaches a tab stop), and
+  # ends at anything less indented: another bullet, even one indented by a single space,
+  # a heading or plain text.
+  awk '/^- Production deploy commands:/ { on = 1; print; next }
+       on && /^[[:space:]]*$/ { next }
+       on && /^(  | *\t)/ { print; next }
+       { on = 0 }' "$profile" |
     grep -o '`[^`]*`' | tr -d '`' |
     while IFS= read -r pattern; do
       [ -n "$pattern" ] && printf '%s\n' "$command" | grep -Fq -- "$pattern" && { echo ask; break; }
