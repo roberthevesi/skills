@@ -29,6 +29,9 @@ All notable changes to this project are documented here. The format follows
 - `merge` and `deploy` wait for checks and deploys with a blocking watch instead of
   sleeping and looking again. `merge` never merges after a check has failed.
 - `deploy` follows semver.org for versions before 1.0.0 and never picks 1.0.0 on its own.
+- The plugin folder holds no web addresses or code blocks, which the Claude directory
+  refuses in updates. Links to the repository and privacy policy stay in this README and
+  PRIVACY.md.
 
 ### Fixed
 

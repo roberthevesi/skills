@@ -161,21 +161,46 @@ function walk(dir) {
     return statSync(path).isDirectory() ? walk(path) : [path];
   });
 }
-// Once the plugin is live, the directory can also stop an update whose text adds web
-// addresses, unless they sit in the plugin's README or in plugin.json link fields.
-const linkAllowed = (file) => /\/plugins\/wright\/(README\.md|\.claude-plugin\/plugin\.json)$/.test(file);
-const allowedFile = /\.(md|markdown|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$/i;
-for (const file of walk(pluginDir).filter((f) => !allowedFile.test(f) && !f.endsWith(".DS_Store")))
+// Once the plugin is live, the directory refuses any update to a plugin that holds web
+// addresses or code blocks anywhere, even in files the update leaves unchanged.
+const textFile = /\.(md|markdown|txt|json|ya?ml)$/i;
+const imageFile = /\.(png|jpe?g|gif|webp|ico)$/i;
+const markdownFile = /\.(md|markdown)$/i;
+for (const file of walk(pluginDir).filter((f) => !textFile.test(f) && !imageFile.test(f) && !f.endsWith(".DS_Store")))
   fail(file.slice(root.length), "the directory refuses this file type (only Markdown, text, JSON, YAML and images)");
-for (const file of walk(pluginDir).filter((f) => /\.(md|json|ya?ml)$/.test(f))) {
+
+// A line opens a fenced code block, also inside block quotes ("> ```").
+const fence = /^\s*(>\s*)*(```|~~~)/;
+// A line indented four spaces or a tab after a blank line is an indented code block in
+// Markdown, unless it continues a list item.
+const listItem = /^\s*([-*+]|\d+[.)])\s/;
+for (const file of walk(pluginDir).filter((f) => textFile.test(f))) {
+  const markdown = markdownFile.test(file);
+  let previousBlank = true;
+  let inList = false;
+  let inComment = false; // inside an HTML comment, where indentation means nothing
   readFileSync(file, "utf8")
     .split("\n")
     .forEach((line, i) => {
       const where = `${file.slice(root.length)}:${i + 1}`;
       for (const [pattern, why] of forbidden)
         if (pattern.test(line)) fail(where, `${why}: ${line.trim().slice(0, 80)}`);
-      if (!linkAllowed(file) && /https?:\/\/|www\./.test(line))
-        fail(where, `contains a web address: ${line.trim().slice(0, 80)}`);
+      if (/https?:\/\/|www\./.test(line)) fail(where, `contains a web address: ${line.trim().slice(0, 80)}`);
+      if (fence.test(line)) fail(where, "contains a code block");
+      const blank = line.trim() === "";
+      const commentBefore = inComment;
+      if (markdown) {
+        const opens = line.lastIndexOf("<!--");
+        const closes = line.lastIndexOf("-->");
+        if (opens > closes) inComment = true;
+        else if (closes > -1) inComment = false;
+      }
+      if (markdown && !blank && !commentBefore) {
+        if (previousBlank && !inList && /^( {4,}|\t)\S/.test(line)) fail(where, "contains an indented code block");
+        if (listItem.test(line)) inList = true;
+        else if (!/^\s/.test(line)) inList = false;
+      }
+      previousBlank = blank;
     });
 }
 
