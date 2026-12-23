@@ -1,6 +1,6 @@
 ---
 name: learn
-description: "Turn corrections and mistakes into lasting rules. Use when the user says \"remember this\", \"don't do that again\", \"how did this get missed?\", \"learn from recent sessions\", corrects the same thing twice, or at the end of `done`. Picks the strongest rule that fits: an automated check, a project rule, the profile, the agent's memory, or a fix to a wright skill."
+description: "Turn mistakes into lasting rules. Use when the user says \"what keeps going wrong?\", \"remember this\", \"don't do that again\", \"how did this get missed?\", corrects the same thing twice, or at the end of `done`. Picks the strongest rule that fits: an automated check, a project rule, the profile, the agent's memory, or a fix to a wright skill."
 ---
 
 # learn
@@ -17,12 +17,11 @@ Go back through the session and list:
 
 Skip one-off matters of taste that won't recur.
 
-### Across sessions
+### Across issues
 
-When the user asks to learn from recent sessions, or "what keeps going wrong?", collect
-from more than this session: the `wright:` comments on recently closed issues, rules
-earlier `learn` runs added, and, if your agent can read its past sessions, the user's
-corrections in them. Group repeats and keep only what happened more than once.
+When the user asks "what keeps going wrong?", look beyond this session in the project
+itself: the `wright:` comments on recently closed issues and the rules earlier `learn`
+runs added to the project. Group repeats and keep only what happened more than once.
 
 ## 2. Find the strongest fix
 

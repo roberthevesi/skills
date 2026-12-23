@@ -29,9 +29,6 @@ project's rules (the profile and the conventions document it points to).
 Read the code around each suspect line before reporting it. Drop a finding you can't
 show with a concrete input or scenario.
 
-If your agent has its own built-in code review, run it on the same diff and merge its
-findings into yours rather than reporting the same problem twice.
-
 ## Confirm every finding
 
 Check each remaining finding a second time, from scratch. If your agent can start a

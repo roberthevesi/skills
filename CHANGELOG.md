@@ -13,11 +13,12 @@ All notable changes to this project are documented here. The format follows
 - A **Models** profile section: `delegate` gives helpers the fast, standard or strongest
   tier, mapped to models per agent.
 - `plan` checks that every "Done when" item on the parent issue is covered by a child.
-- `review` confirms every finding a second time and folds in the agent's built-in review.
+- `review` confirms every finding a second time before reporting it.
 - `build` turns every request in your message into a "Done when" item, and `done` checks
   every request made in the session.
 - `build … away` keeps a running log on the issue.
-- `learn` can learn from recent sessions, not only the current one.
+- `learn` can look for repeated mistakes across recently closed issues, not only the
+  current session.
 - `decide` follows the profile's `Questions:` line (for example "one at a time").
 - Trigger tests in `evals/`, run with `scripts/run-evals.sh`.
 
