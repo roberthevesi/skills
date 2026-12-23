@@ -63,9 +63,13 @@ verdict=$(printf '%s\n' "$parts" | {
   dir=$cwd
   while IFS= read -r part; do
     part=$(printf '%s' "$part" | sed -E 's/^[[:space:]]+//')
+    # A failed cd leaves the shell where it was, so only follow one that can succeed.
     if printf '%s\n' "$part" | grep -Eq '^cd[[:space:]]+[^[:space:]]'; then
       target=$(printf '%s' "$part" | sed -E 's/^cd[[:space:]]+//; s/[[:space:]]+$//' | tr -d "\"'")
-      if printf '%s' "$target" | grep -q '^/'; then dir=$target; else dir=$dir/$target; fi
+      if [ "$target" = "~" ]; then target=$HOME
+      elif [ "${target#\~/}" != "$target" ]; then target=$HOME/${target#\~/}; fi
+      if ! printf '%s' "$target" | grep -q '^/'; then target=$dir/$target; fi
+      [ -d "$target" ] && dir=$target
     fi
     printf '%s\n' "$part" | grep -Eq '(^|[[:space:]])git([[:space:]]+-C[[:space:]]+[^[:space:]]+)?[[:space:]]+push([[:space:]]|$)' || continue
     here=$dir
@@ -94,7 +98,12 @@ printf '%s\n' "$parts" | grep -Eiq 'wrangler[[:space:]].*deploy.*(--env[[:space:
 root=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null || printf '%s' "$cwd")
 profile="$root/.agents/wright.md"
 if [ -f "$profile" ]; then
-  awk '/^- Production deploy commands:/ { on = 1; print; next } on && /^[[:space:]]+[^[:space:]]/ { print; next } { on = 0 }' "$profile" |
+  # The bullet runs on through blank lines and indented lines, and ends at the next line
+  # that starts at the margin (another bullet, a heading or plain text).
+  awk '/^- Production deploy commands:/ { on = 1; print; next }
+       on && /^[[:space:]]*$/ { next }
+       on && /^[[:space:]]+[^[:space:]]/ { print; next }
+       { on = 0 }' "$profile" |
     grep -o '`[^`]*`' | tr -d '`' |
     while IFS= read -r pattern; do
       [ -n "$pattern" ] && printf '%s\n' "$command" | grep -Fq -- "$pattern" && { echo ask; break; }
