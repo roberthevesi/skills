@@ -31,6 +31,6 @@ wright collects no data and sends nothing anywhere itself. It never pushes to th
 branch directly, never deploys to production without your yes in the chat, never types
 passwords or payment details, and never turns on anything that costs money.
 
-Full documentation: <https://github.com/roberthevesi/skills>
+Full documentation, the privacy policy and the changelog are in the roberthevesi/skills
+repository on GitHub.
 
-[Privacy](https://github.com/roberthevesi/skills/blob/main/PRIVACY.md)

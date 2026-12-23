@@ -161,9 +161,8 @@ function walk(dir) {
     return statSync(path).isDirectory() ? walk(path) : [path];
   });
 }
-// Once the plugin is live, the directory can also stop an update whose text adds web
-// addresses, unless they sit in the plugin's README or in plugin.json link fields.
-const linkAllowed = (file) => /\/plugins\/wright\/(README\.md|\.claude-plugin\/plugin\.json)$/.test(file);
+// Once the plugin is live, the directory refuses any update to a plugin that holds web
+// addresses or code blocks anywhere, even in files the update leaves unchanged.
 const allowedFile = /\.(md|markdown|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$/i;
 for (const file of walk(pluginDir).filter((f) => !allowedFile.test(f) && !f.endsWith(".DS_Store")))
   fail(file.slice(root.length), "the directory refuses this file type (only Markdown, text, JSON, YAML and images)");
@@ -174,8 +173,8 @@ for (const file of walk(pluginDir).filter((f) => /\.(md|json|ya?ml)$/.test(f))) 
       const where = `${file.slice(root.length)}:${i + 1}`;
       for (const [pattern, why] of forbidden)
         if (pattern.test(line)) fail(where, `${why}: ${line.trim().slice(0, 80)}`);
-      if (!linkAllowed(file) && /https?:\/\/|www\./.test(line))
-        fail(where, `contains a web address: ${line.trim().slice(0, 80)}`);
+      if (/https?:\/\/|www\./.test(line)) fail(where, `contains a web address: ${line.trim().slice(0, 80)}`);
+      if (/^\s*(```|~~~)/.test(line)) fail(where, "contains a code block");
     });
 }
 

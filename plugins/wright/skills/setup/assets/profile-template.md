@@ -64,14 +64,12 @@ wright-profile: 1
 
 <!-- Read by verify. Without it: run the package scripts that are clearly checks. Cheapest first. -->
 
-```sh
-<format check>
-<lint>
-<type check>
-<tests>
-<build>          # when code or configuration changed
-<end-to-end>     # when user flows changed
-```
+- <format check>
+- <lint>
+- <type check>
+- <tests>
+- <build>, when code or configuration changed
+- <end-to-end>, when user flows changed
 
 - Documentation-only changes: <which checks are enough>
 

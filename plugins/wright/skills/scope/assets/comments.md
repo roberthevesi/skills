@@ -4,7 +4,8 @@ Every wright skill that changes a task's state posts one comment on its issue. T
 comments share these templates so that later sessions, and `start` and `checkpoint`
 in particular, can find and read them.
 
-- The first line is the heading, in bold, exactly as below: `**wright: build**`.
+- The first line is the heading in bold, for example **wright: build**, exactly as named
+  below.
 - Keep each field to a few lines. Leave out a field that has nothing in it.
 - **Status** and **Next** always come last, so a reader can skim the end of a comment.
 - Status values: `ready to design`, `ready to build`, `in progress`, `paused`,
@@ -12,7 +13,6 @@ in particular, can find and read them.
 
 ## wright: plan
 
-```markdown
 **wright: plan**
 
 **Approach:** two or three sentences.
@@ -27,11 +27,9 @@ in particular, can find and read them.
 
 **Status:** ready to design | ready to build
 **Next:** the exact command, for example `/wright:build #N`
-```
 
 ## wright: design
 
-```markdown
 **wright: design**
 
 **Chosen:** the option, in one or two lines, with its screenshots.
@@ -41,30 +39,24 @@ in particular, can find and read them.
 
 **Status:** ready to build
 **Next:** `/wright:build #N`
-```
 
 ## wright: build
 
 A short plan at the start (small, clear work), progress entries while the user is away,
 and one final comment.
 
-```markdown
 **wright: build** (plan)
 
 1. The change, in one line.
 2. How it will be checked.
 3. What it will not touch.
-```
 
-```markdown
 **wright: build** (progress)
 
 **Done:** the step just finished.
 **Decided without you:** each choice taken as the recommendation, and why.
 **Next:** the next step.
-```
 
-```markdown
 **wright: build**
 
 **Done and verified:** what changed, with the pull request link.
@@ -75,11 +67,9 @@ and one final comment.
 
 **Status:** done | waiting on <person or label>
 **Next:** the exact command, if any.
-```
 
 ## wright: checkpoint
 
-```markdown
 **wright: checkpoint**
 
 **Done:** what is finished and verified.
@@ -89,14 +79,12 @@ and one final comment.
 **Status:** paused
 **Next:** the next concrete step.
 **Resume with:** the exact command, for example `/wright:build #N`
-```
 
 ## wright: decide
 
 Use this only when the issue body belongs to someone else; otherwise keep the same
 entries in a **Decisions (settled)** section of the body.
 
-```markdown
 **wright: decide**
 
 **Decisions (settled):**
@@ -104,11 +92,9 @@ entries in a **Decisions (settled)** section of the body.
   the recommendation while the user was away, open to revisit.
 
 **Open questions:** any left for the user.
-```
 
 ## wright: research
 
-```markdown
 **wright: research**
 
 **Question:** in one sentence, and what the answer decides.
@@ -116,26 +102,21 @@ entries in a **Decisions (settled)** section of the body.
 **Evidence:** each fact with its source link and the date read.
 **Unknown:** what the sources don't settle, and how to settle it.
 **Recommendation:** what to do.
-```
 
 ## wright: debug
 
-```markdown
 **wright: debug**
 
 **What broke:** in plain words.
 **Why:** the cause, with the evidence.
 **Why it wasn't caught:** the missing test or check.
 **Prevented by:** the test or check added, and any sweep done.
-```
 
 ## wright: services
 
-```markdown
 **wright: services**
 
 **Change:** what changed, where (account, project, environment) and why.
 **Before:** the setting as it was, without secret values.
 **After:** the setting as read back.
 **Recorded in:** the secrets inventory or runbook entries updated.
-```

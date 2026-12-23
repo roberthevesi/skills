@@ -60,9 +60,12 @@ to type instead.
 7. **Words the Claude directory refuses.** No text file inside `plugins/wright/` may name
    an agent instruction file, a shell or package-manager command, a settings or
    credentials file, a `$VARIABLE` or a command-line option, or describe starting another
-   AI agent by name. The directory matches words, not meaning. Describe these things in
-   plain words instead ("the project's written conventions", "version control"). The
-   check script enforces this.
+   AI agent by name. No file there may hold a web address or a code block either, not
+   even the plugin's README or manifest: once the plugin is live, the directory refuses
+   any update to a plugin that contains them. Links belong in the repository's own
+   README. The directory matches words, not meaning. Describe these things in plain
+   words instead ("the project's written conventions", "version control"). The check
+   script enforces this.
 8. **Plain language.** Short sentences, active voice, no jargon the user hasn't met.
    Results are often read on a phone.
 

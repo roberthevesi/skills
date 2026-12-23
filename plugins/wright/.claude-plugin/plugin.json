@@ -3,10 +3,8 @@
   "version": "0.5.0",
   "description": "Take software work from idea to production one session at a time: eight commands you type, twenty skills the agent runs on its own, driven by a per-project profile in .agents/wright.md.",
   "author": {
-    "name": "Robert Hevesi",
-    "url": "https://github.com/roberthevesi"
+    "name": "Robert Hevesi"
   },
-  "repository": "https://github.com/roberthevesi/skills",
   "license": "MIT",
   "keywords": [
     "workflow",
@@ -16,7 +14,5 @@
     "deployment",
     "issues"
   ],
-  "homepage": "https://github.com/roberthevesi/skills#readme",
-  "icon": ".claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://github.com/roberthevesi/skills/blob/main/PRIVACY.md"
+  "icon": ".claude-plugin/icon.png"
 }
