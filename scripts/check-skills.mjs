@@ -5,7 +5,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
-const skillsDir = join(root, "skills");
+const pluginDir = join(root, "plugins/craft");
+const skillsDir = join(pluginDir, "skills");
 const COMMANDS = ["start", "ask", "plan", "design", "build", "audit", "deploy", "done"];
 const MAX_LINES = 200;
 const errors = [];
@@ -17,7 +18,9 @@ function frontmatter(text) {
   const fields = {};
   for (const line of match[1].split("\n")) {
     const pair = line.match(/^([a-z-]+):\s*(.*)$/);
-    if (pair) fields[pair[1]] = pair[2].replace(/^"(.*)"$/, "$1");
+    if (!pair) continue;
+    const quoted = pair[2].match(/^"(.*)"$/);
+    fields[pair[1]] = quoted ? quoted[1].replace(/\\(["\\])/g, "$1") : pair[2];
   }
   return fields;
 }
@@ -31,7 +34,7 @@ const profileSections = new Set(
 );
 
 for (const name of names) {
-  const where = `skills/${name}`;
+  const where = `plugins/craft/skills/${name}`;
   const file = join(skillsDir, name, "SKILL.md");
   if (!existsSync(file)) {
     fail(where, "missing SKILL.md");
@@ -49,6 +52,8 @@ for (const name of names) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(fields.name ?? "") || fields.name.length > 64)
     fail(where, "name must be lowercase letters, digits and single hyphens, at most 64 characters");
   if (!fields.description) fail(where, "description is required");
+  if (!/^description: ".*"$/m.test(text))
+    fail(where, 'description must be in double quotes (a " #" would otherwise start a YAML comment)');
   else if (fields.description.length > 1024) fail(where, "description is longer than 1024 characters");
 
   // Commands versus agent skills.
@@ -80,7 +85,7 @@ for (const name of names) {
 }
 
 for (const command of COMMANDS)
-  if (!names.includes(command)) fail(`skills/${command}`, "command folder is missing");
+  if (!names.includes(command)) fail(`plugins/craft/skills/${command}`, "command folder is missing");
 
 // Every skill is listed in the README.
 const readme = readFileSync(join(root, "README.md"), "utf8");
@@ -88,7 +93,7 @@ for (const name of names)
   if (!readme.includes(`| \`${name}\` |`)) fail("README.md", `skill "${name}" is not listed`);
 
 // Plugin and marketplace versions match.
-const plugin = JSON.parse(readFileSync(join(root, ".claude-plugin/plugin.json"), "utf8"));
+const plugin = JSON.parse(readFileSync(join(pluginDir, ".claude-plugin/plugin.json"), "utf8"));
 const marketplace = JSON.parse(readFileSync(join(root, ".claude-plugin/marketplace.json"), "utf8"));
 const entry = marketplace.plugins.find((item) => item.name === plugin.name);
 if (!entry) fail(".claude-plugin/marketplace.json", `no entry for plugin "${plugin.name}"`);
@@ -96,7 +101,7 @@ else if (entry.version !== plugin.version)
   fail(".claude-plugin", `plugin.json ${plugin.version} and marketplace.json ${entry.version} differ`);
 
 // The profile reference and the example cover exactly the template's sections.
-for (const file of ["docs/profile.md", "examples/flow.md"]) {
+for (const file of ["docs/profile.md", "examples/craft.md"]) {
   const headings = new Set(
     [...readFileSync(join(root, file), "utf8").matchAll(/^## (.+)$/gm)].map((h) => h[1].trim()),
   );

@@ -4,6 +4,28 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-23
+
+### Changed
+
+- **Breaking:** renamed the plugin from `flow` to `craft`, because the Claude plugin
+  directory already has a `flow`. Commands are now `/craft:start`, `/craft:build` and so
+  on, and the plugin installs as `craft@roberthevesi`.
+- **Breaking:** the project profile moved from `.agents/flow.md` to `.agents/craft.md`,
+  and issue comments are headed `craft: <command>`. Rename an existing profile with
+  `git mv .agents/flow.md .agents/craft.md`.
+- The plugin now lives in `plugins/craft/`, so repository files (checks, CI, contributor
+  docs) stay outside it.
+
+### Added
+
+- An icon and a plugin README that lists everything the skills run, send and fetch.
+
+### Fixed
+
+- Skill descriptions are now quoted, so a `#` in a description (as in `review`) no
+  longer cuts it short.
+
 ## [0.2.1] - 2026-12-23
 
 ### Added
@@ -31,6 +53,7 @@ All notable changes to this project are documented here. The format follows
 - Eight commands (`start`, `ask`, `plan`, `design`, `build`, `audit`, `release`,
   `done`) and twenty agent skills, driven by a per-project profile in `.agents/flow.md`.
 
+[0.3.0]: https://github.com/roberthevesi/skills/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/roberthevesi/skills/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/roberthevesi/skills/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/roberthevesi/skills/releases/tag/v0.1.0

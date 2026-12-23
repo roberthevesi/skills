@@ -13,7 +13,7 @@ body:
     id: command
     attributes:
       label: Command or skill
-      placeholder: /flow:build #12
+      placeholder: /craft:build #12
     validations:
       required: true
   - type: textarea
@@ -26,11 +26,11 @@ body:
     id: actual
     attributes:
       label: What happened
-      description: Paste the relevant output or the flow comment it left on your issue.
+      description: Paste the relevant output or the craft comment it left on your issue.
     validations:
       required: true
   - type: textarea
     id: profile
     attributes:
       label: Relevant part of your profile
-      description: The `.agents/flow.md` sections involved, with any private details removed.
+      description: The `.agents/craft.md` sections involved, with any private details removed.

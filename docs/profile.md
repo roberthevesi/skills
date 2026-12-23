@@ -1,16 +1,16 @@
 # The project profile
 
-Each repository that uses flow has one profile at `.agents/flow.md`. The skills read it
+Each repository that uses craft has one profile at `.agents/craft.md`. The skills read it
 instead of guessing how the project works. The `setup` skill writes it the first time you
-run a flow command, and you can edit it by hand at any time.
+run a craft command, and you can edit it by hand at any time.
 
 The profile is plain Markdown. Skills find sections by their heading, so keep the
 headings exactly as below. A section can be left empty when it doesn't apply; each one
 below says what happens then. Point to existing documents rather than repeating them,
 and never put secrets in the profile: say where they live instead.
 
-The blank template is [`skills/setup/assets/profile-template.md`](../skills/setup/assets/profile-template.md),
-and [`examples/flow.md`](../examples/flow.md) shows a filled-in one.
+The blank template is [`plugins/craft/skills/setup/assets/profile-template.md`](../plugins/craft/skills/setup/assets/profile-template.md),
+and [`examples/craft.md`](../examples/craft.md) shows a filled-in one.
 
 ## Project
 
@@ -31,7 +31,7 @@ the current checkout.
 Where issues live, which templates to use, the labelling rules, and what each milestone
 means.
 
-Used by `scope`, `plan`, `start` and `audit`. Without it, flow uses GitHub issues when the
+Used by `scope`, `plan`, `start` and `audit`. Without it, craft uses GitHub issues when the
 repository has a GitHub remote.
 
 ## People
@@ -54,7 +54,7 @@ always apply; this section can only add to them.
 The commands that check a change, cheapest first, with the conditions for the slower
 ones ("when routes changed").
 
-Used by `verify`. Without it, flow runs the package scripts that are clearly checks
+Used by `verify`. Without it, craft runs the package scripts that are clearly checks
 (format, lint, types, tests, build) and says so.
 
 ## Verify in the app
@@ -71,7 +71,7 @@ Used by `verify`, `implement`, `screenshots` and `design`. Without it, screensho
 Where the design rules live (design system, tokens, brand, motion) and any patterns
 that must be kept.
 
-Used by `design`, `implement` and `review`. Without it, flow follows what the app
+Used by `design`, `implement` and `review`. Without it, craft follows what the app
 already does.
 
 ## Docs
@@ -79,7 +79,7 @@ already does.
 A table of document kinds (decision records, specs, runbooks, guides, status page,
 index, glossary), where each lives, and the rule for each.
 
-Used by `document`, `plan`, `research` and `explain`. Without it, flow keeps the README
+Used by `document`, `plan`, `research` and `explain`. Without it, craft keeps the README
 accurate.
 
 ## Merge
@@ -111,7 +111,7 @@ limits to check.
 The outside services the project uses, which account and project each environment uses,
 naming rules, the secrets inventory and the runbook.
 
-Used by `services` and `health`. Without it, flow won't change settings in outside
+Used by `services` and `health`. Without it, craft won't change settings in outside
 services.
 
 ## Extensions

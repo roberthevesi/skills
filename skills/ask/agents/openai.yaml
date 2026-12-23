@@ -1,5 +1,0 @@
-interface:
-  display_name: "Ask"
-  short_description: "Which flow command fits, and how it works"
-policy:
-  allow_implicit_invocation: false

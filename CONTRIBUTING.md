@@ -5,7 +5,7 @@ Thanks for your interest. Bug reports, ideas and pull requests are all welcome.
 ## Reporting a problem
 
 Open an issue with the agent you used (Claude Code, Codex, …), the command you ran,
-what you expected, and what happened instead. A link to the issue comment flow wrote,
+what you expected, and what happened instead. A link to the issue comment craft wrote,
 or the relevant part of the session, helps a lot.
 
 ## Changing a skill
@@ -17,7 +17,7 @@ commands (typed by the user) and agent skills (started by the agent).
 To try your changes in Claude Code without installing them:
 
 ```sh
-claude --plugin-dir /path/to/your/clone
+claude --plugin-dir /path/to/your/clone/plugins/craft
 ```
 
 Before opening a pull request, run:
@@ -25,13 +25,15 @@ Before opening a pull request, run:
 ```sh
 node scripts/check-skills.mjs
 claude plugin validate . --strict
+claude plugin validate plugins/craft --strict
 ```
 
 CI runs the first check on every push and pull request.
 
 ## Releasing
 
-1. Bump `version` in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.
+1. Bump `version` in `plugins/craft/.claude-plugin/plugin.json` and
+   `.claude-plugin/marketplace.json`.
 2. Add an entry to `CHANGELOG.md`.
 3. Tag the commit `v<version>` and push the tag.
 

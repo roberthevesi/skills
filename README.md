@@ -1,4 +1,4 @@
-# flow
+# craft
 
 [![Check skills](https://github.com/roberthevesi/skills/actions/workflows/check.yml/badge.svg)](https://github.com/roberthevesi/skills/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -20,17 +20,17 @@ Install the plugin in Claude Code:
 
 ```text
 /plugin marketplace add roberthevesi/skills
-/plugin install flow@roberthevesi
+/plugin install craft@roberthevesi
 ```
 
 Then open a session in your repository and run:
 
 ```text
-/flow:start
+/craft:start
 ```
 
-The first time, flow reads your repository (scripts, CI, docs, labels, deploy setup),
-drafts a profile in `.agents/flow.md`, and asks only what it can't work out on its own.
+The first time, craft reads your repository (scripts, CI, docs, labels, deploy setup),
+drafts a profile in `.agents/craft.md`, and asks only what it can't work out on its own.
 After that, `start` tells you where things stand and which command to run next.
 
 For other agents, see [Other agents](#other-agents).
@@ -40,22 +40,22 @@ For other agents, see [Other agents](#other-agents).
 Most work goes through a few separate sessions:
 
 ```text
-/flow:plan "let editors schedule posts"   # scope it, research, decide, split into issues
-/flow:design #41                          # build 2-3 real options, pick one
-/flow:build #41 #42                       # write the code, check it, update docs, merge
-/flow:deploy staging                      # deploy, check health, write an update for reviewers
+/craft:plan "let editors schedule posts"   # scope it, research, decide, split into issues
+/craft:design #41                          # build 2-3 real options, pick one
+/craft:build #41 #42                       # write the code, check it, update docs, merge
+/craft:deploy staging                      # deploy, check health, write an update for reviewers
 ```
 
 Small fixes skip straight to `build`:
 
 ```text
-/flow:build "the pricing cards wrap on small phones"
+/craft:build "the pricing cards wrap on small phones"
 ```
 
-Every command posts a comment headed `flow: <command>` on the issue it worked on: what
+Every command posts a comment headed `craft: <command>` on the issue it worked on: what
 was done, what was decided, and the next command. You can stop at any point with
-`/flow:done` and pick up later, in another session or another agent, with
-`/flow:start`.
+`/craft:done` and pick up later, in another session or another agent, with
+`/craft:start`.
 
 Add `--away` to `plan` or `build` when you won't be watching. Questions go on the issue
 instead of stopping the work, and anything that needs you is listed at the end.
@@ -73,7 +73,7 @@ instead of stopping the work, and anything that needs you is listed at the end.
 | `deploy` | Deploys to an environment, checks that it's healthy and drafts an update for the people reviewing it. Production always asks first. |
 | `done` | Finishes or pauses the session: merges finished work, saves a checkpoint for half-done work, and turns the session's corrections into lasting rules. |
 
-With the plugin they are namespaced (`/flow:build`). Installed with `npx skills` they
+With the plugin they are namespaced (`/craft:build`). Installed with `npx skills` they
 keep their bare names (`/build` in Claude Code, `$build` in Codex).
 
 ## Skills the agent runs on its own
@@ -106,13 +106,13 @@ matches them ("show me before and after", "is production OK?", "fix it everywher
 
 ## The project profile
 
-Every project checks, documents and deploys differently. flow keeps those details out
-of the skills and in one file per repository, `.agents/flow.md`: which commands run the
+Every project checks, documents and deploys differently. craft keeps those details out
+of the skills and in one file per repository, `.agents/craft.md`: which commands run the
 checks, where each kind of document lives, how each environment deploys, which usage
 limits matter, and what must never happen.
 
 `setup` writes it for you. See [docs/profile.md](docs/profile.md) for every section
-and [examples/flow.md](examples/flow.md) for a filled-in profile.
+and [examples/craft.md](examples/craft.md) for a filled-in profile.
 
 ## Other agents
 
@@ -131,7 +131,7 @@ gets the same version.
 
 ```sh
 claude plugin marketplace update roberthevesi
-claude plugin update flow@roberthevesi
+claude plugin update craft@roberthevesi
 ```
 
 Restart the session afterwards. With `npx skills`, run `npx skills update`. See the
