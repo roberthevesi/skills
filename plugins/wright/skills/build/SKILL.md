@@ -2,7 +2,7 @@
 name: build
 description: "Build one or more issues, check the result, update the docs and merge it. Small fixes need no plan; several issues run side by side."
 disable-model-invocation: true
-argument-hint: "#issue [#issue…] | <small fix in your words> [--away]"
+argument-hint: "#issue [#issue…] | <small fix in your words> [away]"
 ---
 
 # build
@@ -14,13 +14,12 @@ honest report of what stopped it.
 
 - Read `.agents/wright.md`, the project profile. If it is missing, run the `setup` skill
   first, then continue.
-- Running a skill means invoking it by name through your agent's skill mechanism (the
-  Skill tool in Claude Code). If your agent has none, open that skill's `SKILL.md` in
-  this plugin and follow it.
+- Running a skill means invoking it by name through your agent's skill mechanism. If
+  your agent has none, open that skill's `SKILL.md` in this plugin and follow it.
 - Safety defaults hold whatever the profile says: never push to the default branch
   directly; never deploy to production, enter passwords or payment details, accept
   terms, or turn on anything that costs money without the user's explicit yes in chat.
-- `--away` means the user is not watching: never wait. Put questions on the issue, take
+- `away` means the user is not watching: never wait. Put questions on the issue, take
   the recommended option only when it is easy to undo, skip the parts that need the
   user, and finish everything else.
 
@@ -37,7 +36,7 @@ For each issue, read the issue, its comments, its plan, its decisions and its de
   Run the `scope` skill if there is no issue yet, then post a three-line plan as a
   `wright: build` comment and continue.
 - **Planned:** continue. If the plan is marked "not yet approved", ask the user to
-  approve it first (with `--away`, build only the parts no open question touches).
+  approve it first (with `away`, build only the parts no open question touches).
 - **Visible and undecided:** stop and recommend `/wright:design #N`.
 - **Unclear or big** (open choices, several areas, no plan): stop and recommend
   `/wright:plan #N`. Don't plan a large change inside a build session.

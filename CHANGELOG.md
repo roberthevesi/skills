@@ -4,6 +4,19 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.2] - 2026-12-23
+
+### Changed
+
+- **Breaking:** the `--away` and `--pause` arguments are now plain words: `/wright:build
+  #412 away`, `/wright:done pause`.
+- Skill text describes tools and files in plain words instead of naming agent
+  instruction files, commands or tools, which the Claude plugin directory refuses. What
+  the skills do is unchanged.
+- The setup skill no longer adds a line to the project's agent instructions; it tells you
+  where the profile is instead.
+- The check script now refuses those words inside the plugin.
+
 ## [0.4.1] - 2026-12-23
 
 ### Added
@@ -77,6 +90,7 @@ All notable changes to this project are documented here. The format follows
 - Eight commands (`start`, `ask`, `plan`, `design`, `build`, `audit`, `release`,
   `done`) and twenty agent skills, driven by a per-project profile in `.agents/flow.md`.
 
+[0.4.2]: https://github.com/roberthevesi/skills/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/roberthevesi/skills/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/roberthevesi/skills/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/roberthevesi/skills/compare/v0.3.0...v0.3.1

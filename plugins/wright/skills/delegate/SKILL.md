@@ -1,6 +1,6 @@
 ---
 name: delegate
-description: "Split big work (several issues, or a plan with independent parts) across helper agents that run side by side without touching the same files, then review and merge their results in order. Use when `build` gets several issues, when a plan marks parts as parallel, or when the user says \"run these in parallel\" or \"split this up\"."
+description: "Split big work (several issues, or a plan with independent parts) across helpers that run side by side without touching the same files, then review and merge their results in order. Use when `build` gets several issues, when a plan marks parts as parallel, or when the user says \"run these in parallel\" or \"split this up\"."
 ---
 
 # delegate
@@ -31,14 +31,13 @@ Each brief stands alone: the helper hasn't seen this conversation.
 - The plan section, quoted, and the settled decisions.
 - The exact files, functions and tests, with what you found when you read them.
 - How to verify: the checks to run, the screenshots to take.
-- The rules: follow the project's `AGENTS.md` or `CLAUDE.md`; work only in your own
+- The rules: follow the project's written conventions; work only in your own
   worktree; commit and push your branch and open a pull request; **never merge, never
   push the default branch, never deploy, never change accounts or settings**; never
   print secrets.
 - What to report back: what changed, what was verified, what wasn't, anything surprising.
 
-Run each helper in its own worktree (in Claude Code: a sub-agent with worktree
-isolation, in the background). Send follow-up instructions to the running helper rather
+Run each helper in its own worktree, in the background. Send follow-up instructions to the running helper rather
 than starting a new one.
 
 ## 4. Watch

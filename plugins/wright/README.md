@@ -17,7 +17,8 @@ wright is instructions only. It contains no scripts, servers, hooks or binaries,
 nothing runs when you install it. When you use a command, the instructions ask your
 agent to:
 
-- run `git` and the GitHub CLI (`gh`) in your repository: read status and history, create
+- use version control and the GitHub command-line tool in your repository: read status
+  and history, create
   branches, commit, push topic branches, open and merge pull requests, read and write
   issues and comments;
 - run the commands your project lists in `.agents/wright.md`: checks, tests, builds, the

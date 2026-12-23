@@ -57,7 +57,7 @@ was done, what was decided, and the next command. You can stop at any point with
 `/wright:done` and pick up later, in another session or another agent, with
 `/wright:start`.
 
-Add `--away` to `plan` or `build` when you won't be watching. Questions go on the issue
+Add `away` to `plan` or `build` when you won't be watching. Questions go on the issue
 instead of stopping the work, and anything that needs you is listed at the end.
 
 ## Commands

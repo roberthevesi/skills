@@ -14,9 +14,8 @@ records the user's choice. The real implementation happens later in `build`.
 
 - Read `.agents/wright.md`, the project profile. If it is missing, run the `setup` skill
   first, then continue.
-- Running a skill means invoking it by name through your agent's skill mechanism (the
-  Skill tool in Claude Code). If your agent has none, open that skill's `SKILL.md` in
-  this plugin and follow it.
+- Running a skill means invoking it by name through your agent's skill mechanism. If
+  your agent has none, open that skill's `SKILL.md` in this plugin and follow it.
 - Safety defaults hold whatever the profile says: never push to the default branch
   directly; never deploy to production, enter passwords or payment details, accept
   terms, or turn on anything that costs money without the user's explicit yes in chat.

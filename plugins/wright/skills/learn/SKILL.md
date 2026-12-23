@@ -23,7 +23,7 @@ For each one, pick the first option that fits:
 
 1. **An automated check:** a test, lint rule, type, CI step or script that fails when the
    mistake happens. The best rule is one nobody has to remember.
-2. **A project rule:** a line in `AGENTS.md` or `CLAUDE.md`, or an entry in the profile
+2. **A project rule:** a line in the project's written conventions, or an entry in the profile
    (`.agents/wright.md`), with one line of why.
 3. **The agent's memory,** for the user's personal preferences that apply across
    projects, if your agent keeps one.

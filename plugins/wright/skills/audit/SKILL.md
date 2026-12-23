@@ -14,9 +14,8 @@ issues.
 
 - Read `.agents/wright.md`, the project profile. If it is missing, run the `setup` skill
   first, then continue.
-- Running a skill means invoking it by name through your agent's skill mechanism (the
-  Skill tool in Claude Code). If your agent has none, open that skill's `SKILL.md` in
-  this plugin and follow it.
+- Running a skill means invoking it by name through your agent's skill mechanism. If
+  your agent has none, open that skill's `SKILL.md` in this plugin and follow it.
 - Safety defaults hold whatever the profile says: never push to the default branch
   directly; never deploy to production, enter passwords or payment details, accept
   terms, or turn on anything that costs money without the user's explicit yes in chat.
@@ -31,7 +30,7 @@ reply with its verdict. Nothing else.
 ## 1. Set the bar
 
 Say in three lines what is in scope, what is out, and the standard you will judge by:
-the project's rules (profile, AGENTS.md or CLAUDE.md, decision records), plus the usual
+the project's rules (the profile, its written conventions, decision records), plus the usual
 standard for the area (accessibility, performance, security, consistency, copy).
 
 ## 2. Gather evidence

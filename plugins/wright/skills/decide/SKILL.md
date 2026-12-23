@@ -23,7 +23,7 @@ under "Decisions (settled)" on the issue.
 - If your agent can show multiple-choice questions natively, use that.
 - Otherwise number the questions and letter the options, so the user can answer
   "1a 2b 3a", and say that replying with nothing but "ok" accepts every recommendation.
-- If the user is away (`--away`): take the recommended option only when it is easy to
+- If the user is away (`away`): take the recommended option only when it is easy to
   undo; leave the rest open on the issue under "Open questions".
 
 ## 3. Record

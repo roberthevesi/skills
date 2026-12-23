@@ -12,16 +12,14 @@ skill writes it by reading the repository first and asking only what it can't se
 
 Read what exists; assume nothing:
 
-- The remote (`git remote -v`) and the default branch.
-- `AGENTS.md`, `CLAUDE.md`, `README.md`, contributing guides.
-- Package manifests and their scripts (`package.json`, `Makefile`, `pyproject.toml`,
-  `Cargo.toml` and so on), and the lockfile.
+- The remote repository and the default branch.
+- The README, contributing guides, and any document of conventions for contributors.
+- Package manifests and build files with their scripts, and the lockfile.
 - CI and deploy workflows (`.github/workflows/` and similar): what runs on pull
   requests, how each environment deploys and what gates it.
 - Documentation folders, decision records, templates (issue and pull request).
-- The issue tracker: labels, milestones, issue templates (`gh label list`,
-  `gh api repos/{owner}/{repo}/milestones` on GitHub).
-- Local configuration files, by name only (`.env.local` and similar). Never read their
+- The issue tracker: labels, milestones, issue templates.
+- Local configuration files, by name only. Never read their
   values into the profile.
 - An existing `.agents/wright.md`: in that case, this is an update (step 5).
 
@@ -29,8 +27,8 @@ Read what exists; assume nothing:
 
 Copy `assets/profile-template.md` from this skill and fill in every section you can
 from what you found. Keep the section headings exactly as they are: other skills find
-sections by name. Prefer pointing at an existing document ("Commits: see CLAUDE.md,
-Commits") over repeating it.
+sections by name. Prefer pointing at an existing document ("Commits: see the
+contributing guide") over repeating it.
 
 ## 3. Confirm
 
@@ -46,8 +44,8 @@ the `decide` skill for genuine choices, typically:
 ## 4. Write
 
 - Write `.agents/wright.md`.
-- Add one line to `AGENTS.md` (or `CLAUDE.md` if only that exists; create `AGENTS.md`
-  if neither does): "Project profile for the wright skills: `.agents/wright.md`."
+- Tell the user where the profile is, so they can point to it from the project's
+  conventions document if they keep one.
 - Never write secrets, tokens or personal data into the profile: name where they live.
 - Commit nothing yourself; the calling command's `merge` step does that. Tell the user
   the profile is ready and continue with the command that called this skill.

@@ -22,8 +22,8 @@ If you can't reproduce it:
 ## 2. Narrow it down
 
 - **When did it start?** Compare with the last known good state: recent merges, deploys,
-  dependency or provider changes. `git bisect` with the failing command when the range
-  is long.
+  dependency or provider changes. Bisect the history
+  with the failing command when the range is long.
 - **Where is it?** Cut the problem in half: is the input wrong, the processing, or the
   output? Check each half with evidence, not assumptions.
 - Keep a short list of hypotheses, test the most likely first, and cross each one off

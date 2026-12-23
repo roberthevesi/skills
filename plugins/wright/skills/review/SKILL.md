@@ -12,7 +12,7 @@ style preferences the project's rules don't state.
 
 The diff of the current branch against the default branch, a pull request, or the
 range the user names. Read the issue it closes, its plan and decisions, and the
-project's rules (the profile and the `AGENTS.md` or `CLAUDE.md` it points to).
+project's rules (the profile and the conventions document it points to).
 
 ## What to look for
 

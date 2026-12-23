@@ -2,7 +2,7 @@
 name: done
 description: "Wrap up the session. Finished work is checked, documented and merged; half-done work is saved as a checkpoint; then the session's lessons become rules."
 disable-model-invocation: true
-argument-hint: "[--pause]"
+argument-hint: "[pause]"
 ---
 
 # done
@@ -13,9 +13,8 @@ Leave everything in a state the next session (any agent, any day) can pick up fr
 
 - Read `.agents/wright.md`, the project profile. If it is missing, run the `setup` skill
   first, then continue.
-- Running a skill means invoking it by name through your agent's skill mechanism (the
-  Skill tool in Claude Code). If your agent has none, open that skill's `SKILL.md` in
-  this plugin and follow it.
+- Running a skill means invoking it by name through your agent's skill mechanism. If
+  your agent has none, open that skill's `SKILL.md` in this plugin and follow it.
 - Safety defaults hold whatever the profile says: never push to the default branch
   directly; never deploy to production, enter passwords or payment details, accept
   terms, or turn on anything that costs money without the user's explicit yes in chat.
@@ -31,7 +30,7 @@ Decide from the state, without asking:
 
 - **Finished:** the work is complete and can be checked. Run `verify`, then `document`,
   then `merge`.
-- **Half-way:** the work is incomplete, failing, or the user said `--pause` or is near a
+- **Half-way:** the work is incomplete, failing, or the user said `pause` or is near a
   usage limit. Run the `checkpoint` skill to save.
 - **Nothing changed:** skip to step 4.
 - **Unsure:** pause. Never merge when unsure.

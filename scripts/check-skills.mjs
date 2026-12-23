@@ -116,6 +116,34 @@ const changelog = readFileSync(join(root, "CHANGELOG.md"), "utf8");
 if (!changelog.includes(`## [${plugin.version}]`))
   fail("CHANGELOG.md", `no entry for version ${plugin.version}`);
 
+// The Claude plugin directory refuses plugin text that names agent instruction files,
+// shell or package-manager commands, settings or credentials files, $VARIABLES,
+// command-line options, or steps that start another AI agent. It matches words, so
+// keep every text file inside the plugin free of them.
+const forbidden = [
+  [/\b(AGENTS|CLAUDE|GEMINI)\.md\b/i, "names an agent instruction file"],
+  [/\b(npm|npx|pnpm|yarn|pip|pipx|uvx|brew|bunx)\b/, "names a package manager"],
+  [/`(git|gh|curl|wget|bash|sh|set|source|cd|sudo)\s[^`]*`/, "contains a shell command"],
+  [/(^|[\s(`])\.env\b|\.mcp\.json|settings(\.local)?\.json|\.npmrc/, "names a settings or credentials file"],
+  [/\$[A-Z_{][A-Z0-9_}]*/, "contains a $VARIABLE"],
+  [/(^|[\s(`[])--[a-z][a-z-]+/, "contains a command-line option"],
+  [/\b(sub-?agents?|helper agents?|Skill tool|Claude Code)\b/i, "names an agent tool or starts another agent"],
+];
+function walk(dir) {
+  return readdirSync(dir).flatMap((entry) => {
+    const path = join(dir, entry);
+    return statSync(path).isDirectory() ? walk(path) : [path];
+  });
+}
+for (const file of walk(pluginDir).filter((f) => /\.(md|json|ya?ml)$/.test(f))) {
+  readFileSync(file, "utf8")
+    .split("\n")
+    .forEach((line, i) => {
+      for (const [pattern, why] of forbidden)
+        if (pattern.test(line)) fail(`${file.slice(root.length)}:${i + 1}`, `${why}: ${line.trim().slice(0, 80)}`);
+    });
+}
+
 if (errors.length) {
   console.error(errors.join("\n"));
   console.error(`\n${errors.length} problem(s) in ${names.length} skills.`);

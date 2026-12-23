@@ -2,7 +2,7 @@
 name: plan
 description: "Think a task through before building it, in its own session. Scope, research, your decisions, then a plan split into issues each small enough for one build session."
 disable-model-invocation: true
-argument-hint: "<idea in your words> | #issue [#issue…] [--away]"
+argument-hint: "<idea in your words> | #issue [#issue…] [away]"
 ---
 
 # plan
@@ -14,13 +14,12 @@ can build without asking the user again.
 
 - Read `.agents/wright.md`, the project profile. If it is missing, run the `setup` skill
   first, then continue.
-- Running a skill means invoking it by name through your agent's skill mechanism (the
-  Skill tool in Claude Code). If your agent has none, open that skill's `SKILL.md` in
-  this plugin and follow it.
+- Running a skill means invoking it by name through your agent's skill mechanism. If
+  your agent has none, open that skill's `SKILL.md` in this plugin and follow it.
 - Safety defaults hold whatever the profile says: never push to the default branch
   directly; never deploy to production, enter passwords or payment details, accept
   terms, or turn on anything that costs money without the user's explicit yes in chat.
-- `--away` means the user is not watching: never wait. Put questions on the issue and
+- `away` means the user is not watching: never wait. Put questions on the issue and
   carry on with everything that doesn't depend on them.
 
 ## 1. Scope
@@ -35,8 +34,8 @@ problem, "Done when" and out-of-scope clear.
 - Read the code the change will touch, so the plan names real files, functions and
   tests. Use a read-only helper for broad searches if your agent has one; read the
   important files yourself.
-- Note what the project's rules say about this area (the profile, AGENTS.md or
-  CLAUDE.md, decision records).
+- Note what the project's rules say about this area (the profile, the
+  written conventions, decision records).
 
 ## 3. Decide
 
@@ -69,7 +68,7 @@ has independent parts, or would take one session more than a few hours.
 
 ## 6. Approval
 
-Ask the user to approve the plan. With `--away`, mark it "not yet approved" on the
+Ask the user to approve the plan. With `away`, mark it "not yet approved" on the
 issue instead; `build` will ask before starting.
 
 ## 7. Hand off

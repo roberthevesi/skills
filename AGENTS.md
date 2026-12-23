@@ -50,7 +50,13 @@ to type instead.
 5. **Honest results.** Report only checks that ran. Name what was skipped and why.
 6. **The safety defaults in README.md hold in every skill.** A profile may tighten them,
    never loosen them.
-7. **Plain language.** Short sentences, active voice, no jargon the user hasn't met.
+7. **Words the Claude directory refuses.** No text file inside `plugins/wright/` may name
+   an agent instruction file, a shell or package-manager command, a settings or
+   credentials file, a `$VARIABLE` or a command-line option, or describe starting another
+   AI agent by name. The directory matches words, not meaning. Describe these things in
+   plain words instead ("the project's written conventions", "version control"). The
+   check script enforces this.
+8. **Plain language.** Short sentences, active voice, no jargon the user hasn't met.
    Results are often read on a phone.
 
 ## Names

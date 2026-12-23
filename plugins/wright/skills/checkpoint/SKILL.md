@@ -11,7 +11,7 @@ Nothing is lost when everything is on a pushed branch and on the issue.
 
 1. **Code:** commit work in progress on the topic branch (commit title starting with
    `wip:`) and push the branch. Never commit to the default branch.
-2. **Helpers and jobs:** list every helper agent, child session and background process
+2. **Helpers and jobs:** list every helper, child session and background process
    this session started. Ask running helpers to save their own work and stop, then stop
    the processes by their ids.
 3. **Issues:** on each issue in progress, post a `wright: checkpoint` comment:

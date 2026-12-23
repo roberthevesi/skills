@@ -17,15 +17,15 @@ wright-profile: 1
 - Purpose: <one line>
 - Stack: <languages, frameworks, hosting>
 - Languages shipped: <e.g. English only | English and Romanian (/ro)>
-- House rules: <e.g. AGENTS.md (or CLAUDE.md), sections …>
+- House rules: <the document with the project's conventions, and the sections that matter>
 
 ## Workspace
 
 <!-- Read by start, build, implement, merge, done. Without it: work in the current checkout. -->
 
-- Isolation: <e.g. one Git worktree per session under .claude/worktrees/ | current checkout>
-- Setup: <e.g. `npm ci` when node_modules is missing>
-- Local configuration: <e.g. .env.local; load with `set -a; source .env.local; set +a`; never print>
+- Isolation: <e.g. one Git worktree per session | the current checkout>
+- Setup: <the command that installs dependencies, and when to run it>
+- Local configuration: <the local configuration file and how to load it; never print it>
 - Dev server: <command and port; what to do if the port is taken>
 - Clean-up after merge: <e.g. remove the worktree and delete the branch | a cleanup script>
 
@@ -109,7 +109,7 @@ wright-profile: 1
 
 <!-- Read by merge. Without it: Conventional Commits, pull request to the default branch, squash merge. -->
 
-- Commits: <style, or "see CLAUDE.md, Commits">
+- Commits: <style, or "see the contributing guide, Commits">
 - Pull request: <template path>; one "Closes #N" per resolved issue; labels as in Tracker.
 - Method: <squash | merge | rebase>
 - Waits for: <nothing | checks | the user>

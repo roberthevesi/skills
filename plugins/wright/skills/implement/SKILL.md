@@ -1,12 +1,12 @@
 ---
 name: implement
-description: "Write the code for an issue that has a plan (or is small and clear), test-first where there is a clean seam, following the project's conventions, in the session's own worktree. Use when building is the next step, or when a helper agent is given an implementation brief."
+description: "Write the code for an issue that has a plan (or is small and clear), test-first where there is a clean seam, following the project's conventions, in the session's own worktree. Use when building is the next step, or when a helper is given an implementation brief."
 ---
 
 # implement
 
 Read the issue, its plan, its decisions and its design before touching code. Read the
-project's rules: the profile, and the `AGENTS.md` or `CLAUDE.md` it points to.
+project's rules: the profile, and the conventions document it points to.
 
 ## Where to work
 
