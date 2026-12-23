@@ -127,7 +127,15 @@ for (const name of names) {
 
 // The Claude directory refuses hooks of every type, and every file other than Markdown,
 // text, JSON, YAML and images, from publishers that aren't a Verified organization.
+// Hooks and servers can come from a folder, a manifest key, or a configuration file that
+// Claude Code loads on its own; refuse all of them.
 if (existsSync(join(pluginDir, "hooks"))) fail("plugins/wright/hooks", "the directory refuses plugin hooks");
+for (const key of ["hooks", "mcpServers", "lspServers"]) {
+  if (key in plugin) fail("plugins/wright/.claude-plugin/plugin.json", `declares "${key}", which the directory refuses`);
+  if (entry && key in entry) fail(".claude-plugin/marketplace.json", `the wright entry declares "${key}", which the directory refuses`);
+}
+for (const file of [".mcp.json", ".lsp.json"])
+  if (existsSync(join(pluginDir, file))) fail(`plugins/wright/${file}`, "the directory refuses plugin servers");
 
 // The changelog has an entry for the current version.
 const changelog = readFileSync(join(root, "CHANGELOG.md"), "utf8");
