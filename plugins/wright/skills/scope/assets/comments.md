@@ -54,7 +54,7 @@ and one final comment.
 **wright: build** (progress)
 
 **Done:** the step just finished.
-**Decided without you:** each choice taken as the recommendation, and why.
+**Choices taken as the recommendation:** each one, and why, so the user can revisit it.
 **Next:** the next step.
 
 **wright: build**
