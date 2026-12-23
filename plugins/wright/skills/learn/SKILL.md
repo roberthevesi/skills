@@ -1,6 +1,6 @@
 ---
 name: learn
-description: "Turn corrections and mistakes into lasting rules. Use when the user says \"remember this\", \"don't do that again\", \"how did this get missed?\", \"what keeps going wrong?\", corrects the same thing twice, or at the end of `done`. Picks the strongest rule that fits: an automated check, a project rule, the profile, the agent's memory, or a fix to a wright skill."
+description: "Turn mistakes into lasting rules. Use when the user says \"what keeps going wrong?\", \"remember this\", \"don't do that again\", \"how did this get missed?\", corrects the same thing twice, or at the end of `done`. Picks the strongest rule that fits: an automated check, a project rule, the profile, the agent's memory, or a fix to a wright skill."
 ---
 
 # learn
